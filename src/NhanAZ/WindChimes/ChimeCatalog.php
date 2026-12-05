@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace NhanAZ\WindChimes;
 
 use AxolotlBucketLabs\Customies\Block\BlockDefinition;
+use AxolotlBucketLabs\Customies\Block\BlockMaterialInstance;
 use AxolotlBucketLabs\Customies\Block\BlockPalette;
 use AxolotlBucketLabs\Customies\Entity\EntityDefinition;
 use AxolotlBucketLabs\Customies\Item\CreativeInventoryInfo;
@@ -197,8 +198,12 @@ final class ChimeCatalog
     public static function register(BlockRegistry $blocks): void
     {
         foreach (self::DEFINITIONS as $definition) {
-            $palette = BlockPalette::fullCube($definition["texture"])
-                ->withCustomGeometry($definition["geometry"]);
+            $palette = BlockPalette::customGeometry(
+                geometryIdentifier: $definition["geometry"],
+                materials: [
+                    "*" => BlockMaterialInstance::opaque($definition["texture"]),
+                ],
+            );
             $blocks->register(new BlockDefinition(
                 identifier: $definition["identifier"],
                 factory: static fn(int $typeId): WindChimeBlock => new WindChimeBlock(
