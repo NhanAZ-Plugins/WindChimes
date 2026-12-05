@@ -1,0 +1,67 @@
+{
+  "name": "nhanaz-plugins/windchimes",
+  "description": "Wind Chimes decorative blocks for Axolotl-PM.",
+  "license": "GPL-3.0-only",
+  "type": "project",
+  "authors": [
+    {
+      "name": "NhanAZ"
+    },
+    {
+      "name": "RenKoMC",
+      "role": "Original Bedrock asset author"
+    }
+  ],
+  "require": {
+    "php": "^8.4",
+    "axolotlbucketlabs/resource-pack-manager": "dev-main"
+  },
+  "require-dev": {
+    "axolotl-pm/pocketmine-mp": "dev-stable",
+    "phpstan/phpstan": "^2.3.7",
+    "phpunit/phpunit": "^11.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "NhanAZ\\WindChimes\\": "src/NhanAZ/WindChimes/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "NhanAZ\\WindChimes\\Tests\\": "tests/unit/"
+    }
+  },
+  "repositories": [
+    {
+      "type": "vcs",
+      "url": "https://github.com/AxolotlBucketLabs/ResourcePackManager"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/axolotl-pm/PocketMine-MP",
+      "no-api": true
+    }
+  ],
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "config": {
+    "allow-plugins": false,
+    "platform": {
+      "php": "8.4.0"
+    },
+    "platform-check": true,
+    "sort-packages": true
+  },
+  "scripts": {
+    "check:composer": "composer validate --strict",
+    "validate:pack": "@php tools/validate-pack.php",
+    "analyse": "@php vendor/bin/phpstan analyse --configuration=phpstan.neon.dist --no-progress",
+    "test": "@php vendor/bin/phpunit --configuration=phpunit.xml.dist",
+    "check": [
+      "@check:composer",
+      "@validate:pack",
+      "@analyse",
+      "@test"
+    ]
+  }
+}

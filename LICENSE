@@ -1,0 +1,7 @@
+GNU GENERAL PUBLIC LICENSE
+Version 3, 29 June 2007
+
+The PHP bridge code in this repository is distributed under the GNU GPL v3.
+The adapted Wind Chimes Bedrock assets in resources/WindChimes remain under
+CC BY-NC-SA 4.0 as stated in resources/WindChimes/LICENSE.txt. Original asset
+author: RenKoMC. Changes made for Axolotl-PM are documented in README.md.

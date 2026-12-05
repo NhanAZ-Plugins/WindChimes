@@ -1,0 +1,73 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "wind_chimes:iron_chimes",
+            "materials": {
+                "default": "entity_alphatest"
+                        },
+            "textures": {
+                "default": "textures/entity/iron_chimes/iron_chimes",
+                "leash": "textures/entity/iron_chimes/iron_chimes_leash"
+            },
+            "geometry": {
+                "default": "geometry.iron_chimes",
+                "leash": "geometry.iron_chimes_leash"
+             },
+            "animations": {
+                "cardinal_direction": "animation.dblocksapi.cardinal_direction",
+
+                "iron_chimes_spin": "animation.iron_chimes_spin", // idle spin
+
+                "iron_chimes_move": "animation.iron_chimes_move", // idle chimes movement
+                "iron_chimes_move_sounds": "animation.iron_chimes_move_sounds", // loop sounds
+
+                "iron_chimes_move_rain": "animation.iron_chimes_move_rain", // faster movement sounds
+                "iron_chimes_move_rain_sounds": "animation.iron_chimes_move_rain_sounds", // faster movement sounds
+
+                "iron_chimes_leashed": "animation.iron_chimes_leashed", // when the chimes are leashed
+                "iron_chimes_leashed_rain": "animation.iron_chimes_leashed_rain", // loop when leashed + rain
+                
+                "iron_chimes_unleash": "animation.iron_chimes_unleash", // unused
+
+                // Doesn't need animation controllers, DecoBlocksAPI does all the work
+                "interact_0": "animation.interact_0",
+                "interact_1": "animation.interact_1",
+                "interact_2": "animation.interact_2",
+                "interact_3": "animation.interact_3",
+
+
+                "iron_chimes_movement.controller": "controller.animation.iron_chimes_movement"
+               
+ },
+			"sound_effects": {
+    
+        //objects
+        "iron_chimes_0": "iron_chimes_0",
+        "iron_chimes_1": "iron_chimes_1",
+        "iron_chimes_2": "iron_chimes_2",
+        "iron_chimes_3": "iron_chimes_3",
+        "iron_chimes_4": "iron_chimes_4",
+        "iron_chimes_5": "iron_chimes_5",
+        "iron_chimes_6": "iron_chimes_6",
+        "iron_chimes_7": "iron_chimes_7",
+        "iron_chimes_8": "iron_chimes_8"
+
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.rotation = q.property('dblocksapi:cardinal_direction');",
+                    "v.is_raining = q.property('wind_chimes:is_raining');",
+                   // "v.lead_cat = q.property('lead:category');",
+                   // "v.lead_var = q.property('lead:variant');",
+                    "v.leash = q.property('lead:variant') == 1 && q.property('lead:category') == 0;"
+                ],
+                "animate": [
+                    "cardinal_direction", 
+                    "iron_chimes_movement.controller"
+                                ]
+            },
+            "render_controllers": ["controller.render.iron_chimes"]
+        }
+    }
+}

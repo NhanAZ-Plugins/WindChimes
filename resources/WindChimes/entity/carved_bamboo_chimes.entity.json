@@ -1,0 +1,78 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "wind_chimes:carved_bamboo_chimes",
+            "materials": {
+                "default": "entity_alphatest"
+                        },
+            "textures": {
+                "default": "textures/entity/bamboo_chimes/carved_bamboo_chimes",
+                "leash": "textures/entity/bamboo_chimes/carved_bamboo_chimes_leash"
+            },
+            "geometry": {
+                "default": "geometry.bamboo_chimes",
+                "leash": "geometry.bamboo_chimes_leash"
+             },
+            "animations": {
+                "cardinal_direction": "animation.dblocksapi.cardinal_direction",
+
+                "carved_bamboo_chimes_move": "animation.carved_bamboo_chimes_move", // idle chimes movement
+                "carved_bamboo_chimes_move_sounds": "animation.carved_bamboo_chimes_move_sounds", // loop sounds
+
+                "carved_bamboo_chimes_move_rain": "animation.carved_bamboo_chimes_move_rain", // faster movement sounds
+                "carved_bamboo_chimes_move_rain_sounds": "animation.carved_bamboo_chimes_move_rain_sounds", // faster movement sounds
+
+                "carved_bamboo_chimes_leashed": "animation.carved_bamboo_chimes_leashed", // when the chimes are leashed
+                "carved_bamboo_chimes_leashed_rain": "animation.carved_bamboo_chimes_leashed_rain", // loop when leashed + rain
+                
+                "carved_bamboo_chimes_unleash": "animation.carved_bamboo_chimes_unleash", // unused
+
+                // Doesn't need animation controllers, DecoBlocksAPI does all the work
+                "carved_bamboo_interact_0": "animation.carved_bamboo_interact_0",
+                "carved_bamboo_interact_1": "animation.carved_bamboo_interact_1",
+                "carved_bamboo_interact_2": "animation.carved_bamboo_interact_2",
+                "carved_bamboo_interact_3": "animation.carved_bamboo_interact_3",
+
+
+                "carved_bamboo_chimes_movement.controller": "controller.animation.carved_bamboo_chimes_movement"
+               
+ },
+			"sound_effects": {
+        //objects
+        "bamboo_chimes_0": "bamboo_chimes_0",
+        "bamboo_chimes_1": "bamboo_chimes_1",
+        "bamboo_chimes_2": "bamboo_chimes_2",
+        "bamboo_chimes_3": "bamboo_chimes_3",
+        "bamboo_chimes_4": "bamboo_chimes_4",
+        "bamboo_chimes_5": "bamboo_chimes_5",
+        "bamboo_chimes_6": "bamboo_chimes_6",
+        "bamboo_chimes_7": "bamboo_chimes_7",
+        "bamboo_chimes_8": "bamboo_chimes_8",
+        "bamboo_chimes_9": "bamboo_chimes_9",
+        "bamboo_chimes_10": "bamboo_chimes_10",
+        "bamboo_chimes_11": "bamboo_chimes_11",
+        "bamboo_chimes_12": "bamboo_chimes_12",
+        "bamboo_chimes_13": "bamboo_chimes_13",
+        "bamboo_chimes_14": "bamboo_chimes_14",
+        "bamboo_chimes_15": "bamboo_chimes_15",
+        "bamboo_chimes_16": "bamboo_chimes_16",
+        "bamboo_chimes_17": "bamboo_chimes_17"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.rotation = q.property('dblocksapi:cardinal_direction');",
+                    "v.is_raining = q.property('wind_chimes:is_raining');",
+                   // "v.lead_cat = q.property('lead:category');",
+                   // "v.lead_var = q.property('lead:variant');",
+                    "v.leash = q.property('lead:variant') == 1 && q.property('lead:category') == 0;"
+                ],
+                "animate": [
+                    "cardinal_direction", 
+                    "carved_bamboo_chimes_movement.controller"
+                                ]
+            },
+            "render_controllers": ["controller.render.carved_bamboo_chimes"]
+        }
+    }
+}

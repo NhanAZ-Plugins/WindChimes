@@ -1,0 +1,9 @@
+name: WindChimes
+main: NhanAZ\WindChimes\WindChimes
+version: 1.0.0
+api: [5.0.0]
+load: STARTUP
+author: NhanAZ
+depend:
+  - Customies
+description: Wind Chimes decorative blocks for Axolotl-PM.

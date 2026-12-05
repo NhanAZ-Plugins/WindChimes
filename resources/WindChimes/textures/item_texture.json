@@ -1,0 +1,20 @@
+{
+  "resource_pack_name": "WindChimes",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "wind_chimes:iron_chimes": {"textures": "textures/items/wind_chimes/iron_chimes"},
+    "wind_chimes:gold_chimes": {"textures": "textures/items/wind_chimes/gold_chimes"},
+    "wind_chimes:amethyst_chimes": {"textures": "textures/items/wind_chimes/amethyst_chimes"},
+    "wind_chimes:netherite_chimes": {"textures": "textures/items/wind_chimes/netherite_chimes"},
+    "wind_chimes:bamboo_chimes": {"textures": "textures/items/wind_chimes/bamboo_chimes"},
+    "wind_chimes:carved_bamboo_chimes": {"textures": "textures/items/wind_chimes/carved_bamboo_chimes"},
+    "wind_chimes:copper_chimes": {"textures": "textures/items/wind_chimes/copper_chimes"},
+    "wind_chimes:copper_chimes_exposed": {"textures": "textures/items/wind_chimes/copper_chimes_exposed"},
+    "wind_chimes:copper_chimes_weathered": {"textures": "textures/items/wind_chimes/copper_chimes_weathered"},
+    "wind_chimes:copper_chimes_oxidized": {"textures": "textures/items/wind_chimes/copper_chimes_oxidized"},
+    "wind_chimes:waxed_copper_chimes": {"textures": "textures/items/wind_chimes/copper_chimes"},
+    "wind_chimes:waxed_copper_chimes_exposed": {"textures": "textures/items/wind_chimes/copper_chimes_exposed"},
+    "wind_chimes:waxed_copper_chimes_weathered": {"textures": "textures/items/wind_chimes/copper_chimes_weathered"},
+    "wind_chimes:waxed_copper_chimes_oxidized": {"textures": "textures/items/wind_chimes/copper_chimes_oxidized"}
+  }
+}

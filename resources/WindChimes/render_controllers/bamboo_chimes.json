@@ -1,0 +1,42 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.bamboo_chimes": {
+      "geometry": "v.leash ? Geometry.leash : v.leash_stripped ? Geometry.leash : Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "v.leash_stripped ? Texture.leash_stripped : v.leash ? Texture.leash : v.stripped ? Texture.stripped : Texture.default"
+        
+           ],
+            "is_hurt_color": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+      "arrays": {
+        "geometries": {
+          "Array.Xgeos": [
+            "Geometry.default",
+            "Geometry.leash"
+          ]
+        },
+        "textures": {
+          "Array.Xskins": [
+            "Texture.default",
+            "Texture.leash",
+            "Texture.stripped",
+            "Texture.leash_stripped"
+          ]
+        }
+      }
+    }
+  }
+}
+
+
+   

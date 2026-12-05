@@ -1,0 +1,93 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "wind_chimes:bamboo_chimes",
+            "materials": {
+                "default": "entity_alphatest"
+                        },
+            "textures": {
+                "default": "textures/entity/bamboo_chimes/bamboo_chimes",
+                "leash": "textures/entity/bamboo_chimes/bamboo_chimes_leash",
+                "stripped": "textures/entity/bamboo_chimes/carved_bamboo_chimes",
+                "leash_stripped": "textures/entity/bamboo_chimes/carved_bamboo_chimes_leash"
+
+            },
+            "geometry": {
+                "default": "geometry.bamboo_chimes",
+                "leash": "geometry.bamboo_chimes_leash"
+             },
+            "animations": {
+                "cardinal_direction": "animation.dblocksapi.cardinal_direction",
+
+                "bamboo_chimes_move": "animation.bamboo_chimes_move", // idle chimes movement
+                "bamboo_chimes_move_sounds": "animation.bamboo_chimes_move_sounds", // loop sounds
+
+                "bamboo_chimes_move_rain": "animation.bamboo_chimes_move_rain", // faster movement sounds
+                "bamboo_chimes_move_rain_sounds": "animation.bamboo_chimes_move_rain_sounds", // faster movement sounds
+
+                "bamboo_chimes_leashed": "animation.bamboo_chimes_leashed", // when the chimes are leashed
+                "bamboo_chimes_leashed_rain": "animation.bamboo_chimes_leashed_rain", // loop when leashed + rain
+                
+                "bamboo_chimes_unleash": "animation.bamboo_chimes_unleash", // unused
+
+                "bamboo_chimes_leaf": "animation.bamboo_chimes_leaf", // unused
+
+
+                // Doesn't need animation controllers, DecoBlocksAPI does all the work
+                "bamboo_interact_0": "animation.bamboo_interact_0",
+                "bamboo_interact_1": "animation.bamboo_interact_1",
+                "bamboo_interact_2": "animation.bamboo_interact_2",
+                "bamboo_interact_3": "animation.bamboo_interact_3",
+
+                "bamboo_chimes_leaf.controller": "controller.animation.bamboo_chimes_leaf",
+                "bamboo_chimes_movement.controller": "controller.animation.bamboo_chimes_movement"
+               
+ },
+			"sound_effects": {
+        //objects
+        "bamboo_chimes_0": "bamboo_chimes_0",
+        "bamboo_chimes_1": "bamboo_chimes_1",
+        "bamboo_chimes_2": "bamboo_chimes_2",
+        "bamboo_chimes_3": "bamboo_chimes_3",
+        "bamboo_chimes_4": "bamboo_chimes_4",
+        "bamboo_chimes_5": "bamboo_chimes_5",
+        "bamboo_chimes_6": "bamboo_chimes_6",
+        "bamboo_chimes_7": "bamboo_chimes_7",
+        "bamboo_chimes_8": "bamboo_chimes_8",
+        "bamboo_chimes_9": "bamboo_chimes_9",
+        "bamboo_chimes_10": "bamboo_chimes_10",
+        "bamboo_chimes_11": "bamboo_chimes_11",
+        "bamboo_chimes_12": "bamboo_chimes_12",
+        "bamboo_chimes_13": "bamboo_chimes_13",
+        "bamboo_chimes_14": "bamboo_chimes_14",
+        "bamboo_chimes_15": "bamboo_chimes_15",
+        "bamboo_chimes_16": "bamboo_chimes_16",
+        "bamboo_chimes_17": "bamboo_chimes_17"
+            },
+        "particle_effects": {
+        "bamboo_leaf": "wind_chimes:bamboo_leaf"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.rotation = q.property('dblocksapi:cardinal_direction');",
+                    "v.is_raining = q.property('wind_chimes:is_raining');",
+
+                    "v.stripped = q.property('wind_chimes:stripped');",
+
+                   // "v.lead_cat = q.property('lead:category');",
+                   // "v.lead_var = q.property('lead:variant');",
+                    "v.leash = q.property('lead:variant') == 1 && q.property('lead:category') == 0;",
+                    "v.leash_stripped = q.property('lead:variant') == 1 && q.property('lead:category') == 0 && q.property('wind_chimes:stripped') == 1;"
+                ],
+                "animate": [
+                    "cardinal_direction", 
+                    "bamboo_chimes_movement.controller",
+                    "bamboo_chimes_leaf.controller"
+
+                                ]
+            },
+            "render_controllers": ["controller.render.bamboo_chimes"]
+        }
+    }
+}

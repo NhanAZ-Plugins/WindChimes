@@ -1,0 +1,31 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+
+This addon (including all its files, models, textures, scripts, and configurations) was created by RenKoMC and is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+You are free to:
+
+✅ Share — copy and redistribute the material in any medium or format  
+✅ Adapt — remix, transform, and build upon the material  
+
+Under the following terms:
+
+🔹 Attribution — You must give appropriate credit, provide a link to the license, and indicate if changes were made.  
+🔹 NonCommercial — You may not use the material for commercial purposes.  
+🔹 ShareAlike — If you remix, transform, or build upon the material, you must distribute your contributions under the same license as the original.  
+
+No additional restrictions — You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
+
+Full license text:  
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Official license badge:  
+https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png
+
+✅ You are allowed to showcase this addon in videos, reviews, or social media content, as long as:
+
+- You give proper credit to the author RenKoMC.
+- You do not sell or monetize the addon itself.
+- You respect the CC BY-NC-SA 4.0 license conditions.
+
+Monetizing your video or post (e.g. via YouTube ads) is allowed, as long as the addon is not sold or claimed as your own.
+

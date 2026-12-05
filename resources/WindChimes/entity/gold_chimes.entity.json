@@ -1,0 +1,75 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "wind_chimes:gold_chimes",
+            "materials": {
+				"default": "entity_emissive_alpha_one_sided"
+                        },
+            "textures": {
+                "default": "textures/entity/gold_chimes/gold_chimes",
+                "leash": "textures/entity/gold_chimes/gold_chimes_leash"
+
+            },
+            "geometry": {
+                "default": "geometry.gold_chimes",
+                "leash": "geometry.gold_chimes_leash"
+
+          
+             },
+            "animations": {
+                "cardinal_direction": "animation.dblocksapi.cardinal_direction",
+
+                "gold_chimes_spin": "animation.gold_chimes_spin", // idle spin
+
+                "gold_chimes_move": "animation.gold_chimes_move", // idle chimes movement
+                "gold_chimes_move_sounds": "animation.gold_chimes_move_sounds", // loop sounds
+
+                "gold_chimes_move_rain": "animation.gold_chimes_move_rain", // faster movement sounds
+                "gold_chimes_move_rain_sounds": "animation.gold_chimes_move_rain_sounds", // faster movement sounds
+
+                "gold_chimes_leashed": "animation.gold_chimes_leashed", // when the chimes are leashed
+                "gold_chimes_leashed_rain": "animation.gold_chimes_leashed_rain", // loop when leashed + rain
+                
+                "gold_chimes_unleash": "animation.gold_chimes_unleash", // unused
+
+                // Doesn't need animation controllers, DecoBlocksAPI does all the work
+                "gold_interact_0": "animation.gold_interact_0",
+                "gold_interact_1": "animation.gold_interact_1",
+                "gold_interact_2": "animation.gold_interact_2",
+                "gold_interact_3": "animation.gold_interact_3",
+
+
+                "gold_chimes_movement.controller": "controller.animation.gold_chimes_movement"
+               
+ },
+			"sound_effects": {
+    
+        "gold_chimes_0": "gold_chimes_0",
+        "gold_chimes_1": "gold_chimes_1",
+        "gold_chimes_2": "gold_chimes_2",
+        "gold_chimes_3": "gold_chimes_3",
+        "gold_chimes_4": "gold_chimes_4",
+        "gold_chimes_5": "gold_chimes_5"
+
+
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.rotation = q.property('dblocksapi:cardinal_direction');",
+                    "v.is_raining = q.property('wind_chimes:is_raining');",
+                   // "v.lead_cat = q.property('lead:category');",
+                   // "v.lead_var = q.property('lead:variant');",
+                    "v.leash = q.property('lead:variant') == 1 && q.property('lead:category') == 0;"
+                ],
+                "animate": [
+                    "cardinal_direction", 
+                    "gold_chimes_movement.controller"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.gold_chimes"    
+            ]
+        }
+    }
+}

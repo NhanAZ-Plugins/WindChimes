@@ -1,0 +1,88 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "wind_chimes:copper_chimes_exposed",
+            "materials": {
+                "default": "entity_alphatest"
+                        },
+            "textures": {
+                "default":   "textures/entity/copper_chimes/copper_chimes_1", // copper
+                "default_0": "textures/entity/copper_chimes/copper_chimes_0", // copper
+                "default_1": "textures/entity/copper_chimes/copper_chimes_1", // exposed
+                "default_2": "textures/entity/copper_chimes/copper_chimes_2", // weathered
+                "default_3": "textures/entity/copper_chimes/copper_chimes_3", // oxidized
+                "default_1_leash": "textures/entity/copper_chimes/copper_chimes_1_leash",
+                "default_2_leash": "textures/entity/copper_chimes/copper_chimes_2_leash",
+                "default_3_leash": "textures/entity/copper_chimes/copper_chimes_3_leash",
+                
+                "leash": "textures/entity/copper_chimes/copper_chimes_0_leash"
+            },
+            "geometry": {
+                "default": "geometry.copper_chimes",
+                "leash": "geometry.copper_chimes_leash"
+             },
+            "animations": {
+                "cardinal_direction": "animation.dblocksapi.cardinal_direction",
+
+                "copper_chimes_spin": "animation.copper_chimes_spin", // idle spin
+
+                "copper_chimes_move": "animation.copper_chimes_move", // idle chimes movement
+                "copper_chimes_move_sounds": "animation.copper_chimes_move_sounds", // loop sounds
+
+                "copper_chimes_move_rain": "animation.copper_chimes_move_rain", // faster movement sounds
+                "copper_chimes_move_rain_sounds": "animation.copper_chimes_move_rain_sounds", // faster movement sounds
+
+                "copper_chimes_leashed": "animation.copper_chimes_leashed", // when the chimes are leashed
+                "copper_chimes_leashed_rain": "animation.copper_chimes_leashed_rain", // loop when leashed + rain
+                
+                "copper_chimes_unleash": "animation.copper_chimes_unleash", // unused
+
+                // Doesn't need animation controllers, DecoBlocksAPI does all the work
+                "copper_interact_0": "animation.copper_interact_0",
+                "copper_interact_1": "animation.copper_interact_1",
+                "copper_interact_2": "animation.copper_interact_2",
+                "copper_interact_3": "animation.copper_interact_3",
+
+
+                "copper_chimes_movement.controller": "controller.animation.copper_chimes_movement"
+               
+ },
+			"sound_effects": {
+    
+        //objects
+        "copper_chimes_0": "copper_chimes_0",
+        "copper_chimes_1": "copper_chimes_1",
+        "copper_chimes_2": "copper_chimes_2",
+        "copper_chimes_3": "copper_chimes_3",
+        "copper_chimes_4": "copper_chimes_4",
+        "copper_chimes_5": "copper_chimes_5",
+        "copper_chimes_6": "copper_chimes_6",
+        "copper_chimes_7": "copper_chimes_7",
+        "copper_chimes_8": "copper_chimes_8"
+
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.rotation = q.property('dblocksapi:cardinal_direction');",
+                    "v.is_raining = q.property('wind_chimes:is_raining');",
+
+                    "v.age_0 = q.property('dBlocksApi:age_bit') == 0;",
+                    "v.age_1 = q.property('dBlocksApi:age_bit') == 1;",
+                    "v.age_2 = q.property('dBlocksApi:age_bit') == 2;",
+                    "v.age_3 = q.property('dBlocksApi:age_bit') == 3;",
+
+
+                   // "v.lead_cat = q.property('lead:category');",
+                   // "v.lead_var = q.property('lead:variant');",
+                    "v.leash = q.property('lead:variant') == 1 && q.property('lead:category') == 0;"
+                ],
+                "animate": [
+                    "cardinal_direction", 
+                    "copper_chimes_movement.controller"
+                                ]
+            },
+            "render_controllers": ["controller.render.copper_chimes"]
+        }
+    }
+}

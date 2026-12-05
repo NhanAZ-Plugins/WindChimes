@@ -1,0 +1,51 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.copper_chimes": {
+      "geometry": "v.leash ? Geometry.leash : Geometry.default",
+      "materials": [
+        {                     
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+         "v.age_3 && v.leash ? Texture.default_3_leash : v.age_3 ? Texture.default_3 :  v.age_2 && v.leash ? Texture.default_2_leash : v.age_2 ? Texture.default_2 :  v.age_1 && v.leash ? Texture.default_1_leash : v.age_1 ? Texture.default_1 :  v.age_0 && v.leash ? Texture.leash : v.age_0 ? Texture.default_0 :  Texture.default "
+                                
+           ],
+            "is_hurt_color": {
+                "r": 0.0,
+                "g": 0.0,
+                "b": 0.0,
+                "a": 0.0
+            },
+      "arrays": {
+        "geometries": {
+          "Array.Xgeos": [
+            "Geometry.default",
+            "Geometry.leash"
+          ]
+        },
+        "textures": {
+          "Array.Xskins": [
+            "Texture.default",
+            "Texture.default_0",
+            "Texture.default_1",
+            "Texture.default_2",
+            "Texture.default_3",
+            "Texture.default_1_leash",
+            "Texture.default_2_leash",
+            "Texture.default_3_leash",
+            
+            "Texture.leash"
+          ]
+        }
+      }
+    }    
+  }    
+}
+    
+  
+
+
+
+   

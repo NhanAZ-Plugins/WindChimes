@@ -1,0 +1,23 @@
+{
+  "resource_pack_name": "WindChimes",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "wind_chimes:iron_chimes": {"textures": "textures/blocks/iron_chimes"},
+    "wind_chimes:gold_chimes": {"textures": "textures/blocks/gold_chimes"},
+    "wind_chimes:amethyst_chimes": {"textures": "textures/blocks/amethyst_chimes"},
+    "wind_chimes:netherite_chimes": {"textures": "textures/blocks/netherite_chimes"},
+    "wind_chimes:bamboo_chimes": {"textures": "textures/blocks/bamboo_chimes"},
+    "wind_chimes:carved_bamboo_chimes": {"textures": "textures/blocks/carved_bamboo_chimes"},
+    "wind_chimes:copper_chimes": {"textures": "textures/blocks/copper_chimes"},
+    "wind_chimes:copper_chimes_exposed": {"textures": "textures/blocks/copper_chimes_exposed"},
+    "wind_chimes:copper_chimes_weathered": {"textures": "textures/blocks/copper_chimes_weathered"},
+    "wind_chimes:copper_chimes_oxidized": {"textures": "textures/blocks/copper_chimes_oxidized"},
+    "wind_chimes:waxed_copper_chimes": {"textures": "textures/blocks/copper_chimes"},
+    "wind_chimes:waxed_copper_chimes_exposed": {"textures": "textures/blocks/copper_chimes_exposed"},
+    "wind_chimes:waxed_copper_chimes_weathered": {"textures": "textures/blocks/copper_chimes_weathered"},
+    "wind_chimes:waxed_copper_chimes_oxidized": {"textures": "textures/blocks/copper_chimes_oxidized"},
+    "wind_chimes:invisible": {"textures": "textures/blocks/invisible"}
+  }
+}

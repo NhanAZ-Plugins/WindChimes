@@ -1,0 +1,48 @@
+
+{
+	"materials": {
+		"version": "1.0.0",
+		"entity_static": {
+			"vertexShader": "shaders/entity.vertex",
+			"vrGeometryShader": "shaders/entity.geometry",
+			"fragmentShader": "shaders/entity.fragment",
+			"vertexFields": [
+			]
+		},
+		"emissiveadditive:entity_emissive": {
+			"+states": [
+				"Blending",
+				"DisableCulling",
+				"DisableDepthWrite"
+			],
+			"+defines": [
+				"USE_UV_ANIM"
+			],
+			"-defines": [
+				"FANCY"
+			],
+			"blendSrc": "One",
+			"blendDst": "One"
+		},
+		"emissivealphablend:entity_emissive": { 
+			"+states": [
+				"Blending",
+				"DisableCulling",
+				"DisableDepthWrite"
+			],
+			"+defines": [
+				"USE_UV_ANIM"
+			],
+			"-defines": [
+				"FANCY"
+			],
+			"blendSrc": "SourceAlpha",
+			"blendDst": "OneMinusSrcAlpha"
+			
+		}
+    }
+}
+
+		
+
+

@@ -1,0 +1,21 @@
+Wind Chimes Add-On by RenKoMC
+
+wind_chimes:itemGroup.name.copper_chimes=Campana de viento de Cobre
+
+item.wind_chimes:iron_chimes=Campana de viento de Hierro
+item.wind_chimes:gold_chimes=Campana de viento de Oro
+item.wind_chimes:amethyst_chimes=Campana de viento de Amatista
+item.wind_chimes:netherite_chimes=§eCampana de viento de Netherite
+
+item.wind_chimes:bamboo_chimes=Campana de viento de Bambú
+item.wind_chimes:carved_bamboo_chimes=Campana de viento de Bambú tallado
+
+item.wind_chimes:copper_chimes=Campana de Cobre
+item.wind_chimes:copper_chimes_exposed=Campana de Cobre expuesto
+item.wind_chimes:copper_chimes_weathered=Campana de Cobre degradado
+item.wind_chimes:copper_chimes_oxidized=Campana de Cobre oxidado
+
+item.wind_chimes:waxed_copper_chimes=Campana de Cobre encerado
+item.wind_chimes:waxed_copper_chimes_exposed=Campana de Cobre expuesto encerado
+item.wind_chimes:waxed_copper_chimes_weathered=Campana de Cobre degradado encerado
+item.wind_chimes:waxed_copper_chimes_oxidized=Campana de Cobre oxidado encerado

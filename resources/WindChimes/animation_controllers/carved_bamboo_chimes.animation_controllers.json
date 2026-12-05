@@ -1,0 +1,61 @@
+{
+	"format_version": "1.10.0",
+	"animation_controllers": {
+
+"controller.animation.carved_bamboo_chimes_movement": {
+  "states": {
+
+    "default": {
+      "blend_transition": 1.0,
+      "animations": [
+        "carved_bamboo_chimes_move",
+        "carved_bamboo_chimes_move_sounds"
+      ],
+      "transitions": [
+        { "leashed": "v.leash == 1 && v.is_raining == 0" },
+        { "rain_on": "v.leash == 0 && v.is_raining == 1" }
+      ]
+    },
+
+    "rain_on": {
+      "blend_transition": 1.0,
+      "animations": [
+        "carved_bamboo_chimes_move_rain",
+        "carved_bamboo_chimes_move_rain_sounds"
+      ],
+      "transitions": [
+        { "leashed_rain": "v.leash == 1 && v.is_raining == 1" },
+        { "default": "v.is_raining == 0" }
+      ]
+    },
+
+    "leashed": {
+      "blend_transition": 1.0,
+      "animations": [
+      
+
+        "carved_bamboo_chimes_leashed"
+      ],
+      "transitions": [
+        { "unleash": "v.leash == 0" },
+        { "leashed_rain": "v.is_raining == 1" }
+      ]
+    },
+
+    "leashed_rain": {
+      "blend_transition": 1.0,
+      "animations": [
+        "carved_bamboo_chimes_leashed_rain"
+      ],
+      "transitions": [
+        { "unleash": "v.leash == 0" },
+        { "leashed": "v.is_raining == 0" }
+      ]
+    }
+  }
+}
+}
+}
+			
+		
+	

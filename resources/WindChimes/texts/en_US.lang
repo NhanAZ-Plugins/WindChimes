@@ -1,0 +1,21 @@
+Wind Chimes Add-On by RenKoMC
+
+wind_chimes:itemGroup.name.copper_chimes=Copper wind chimes
+
+item.wind_chimes:iron_chimes=Iron Wind Chime
+item.wind_chimes:gold_chimes=Gold Wind Chime
+item.wind_chimes:amethyst_chimes=Amethyst Wind Chime
+item.wind_chimes:netherite_chimes=§eNetherite Wind Chime
+
+item.wind_chimes:bamboo_chimes=Bamboo Wind Chime
+item.wind_chimes:carved_bamboo_chimes=Carved Bamboo Wind Chime
+
+item.wind_chimes:copper_chimes=Copper Chime
+item.wind_chimes:copper_chimes_exposed=Exposed Copper Chime
+item.wind_chimes:copper_chimes_weathered=Weathered Copper Chime
+item.wind_chimes:copper_chimes_oxidized=Oxidized Copper Chime
+
+item.wind_chimes:waxed_copper_chimes=Waxed Copper Chime
+item.wind_chimes:waxed_copper_chimes_exposed=Waxed Exposed Copper Chime
+item.wind_chimes:waxed_copper_chimes_weathered=Waxed Weathered Copper Chime
+item.wind_chimes:waxed_copper_chimes_oxidized=Waxed Oxidized Copper Chime

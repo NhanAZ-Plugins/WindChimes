@@ -1,0 +1,11 @@
+/vendor/
+/.phpstan-cache/
+/.phpunit.cache/
+/.phpunit.result.cache
+/.devtools-virions/
+/.dependencies/
+/build/
+
+# The supplied Bedrock source packs remain available locally for attribution and
+# future asset work. The runtime pack is copied to resources/WindChimes.
+/WindChimes/

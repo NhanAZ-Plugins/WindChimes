@@ -1,0 +1,87 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.copper_chimes",
+				"texture_width": 64,
+				"texture_height": 64,
+				"visible_bounds_width": 8,
+				"visible_bounds_height": 11,
+				"visible_bounds_offset": [0, 1.5, 0]
+			},
+			"bones": [
+				{
+					"name": "root",
+					"pivot": [0, 8, 0]
+				},
+				{
+					"name": "base",
+					"parent": "root",
+					"pivot": [0, 8, 0],
+					"cubes": [
+						{"origin": [-6, 2, -6], "size": [12, 2, 12], "uv": [0, 0]},
+						{"origin": [-6.5, 4, 0], "size": [13, 4, 0], "pivot": [0, 5, 0], "rotation": [0, -45, 0], "uv": [38, 0]},
+						{"origin": [-6.5, 4, 0], "size": [13, 4, 0], "pivot": [0, 5, 0], "rotation": [0, -135, 0], "uv": [38, 0]}
+					]
+				},
+				{
+					"name": "1",
+					"parent": "base",
+					"pivot": [4, 2, 0]
+				},
+				{
+					"name": "iron_1",
+					"parent": "1",
+					"pivot": [4, 2, 0],
+					"cubes": [
+						{"origin": [2.5, -18, -1.5], "size": [3, 15, 3], "uv": [24, 14]},
+						{"origin": [4, -7, -2.5], "size": [0, 9, 5], "uv": [54, 8]}
+					]
+				},
+				{
+					"name": "2",
+					"parent": "base",
+					"pivot": [-4, 2, 0]
+				},
+				{
+					"name": "iron_2",
+					"parent": "2",
+					"pivot": [-4, 2, 0],
+					"cubes": [
+						{"origin": [-5.5, -23, -1.5], "size": [3, 20, 3], "uv": [0, 14]},
+						{"origin": [-4, -7, -2.5], "size": [0, 9, 5], "uv": [54, 8]}
+					]
+				},
+				{
+					"name": "3",
+					"parent": "base",
+					"pivot": [0, 2, 4]
+				},
+				{
+					"name": "iron_3",
+					"parent": "3",
+					"pivot": [0, 2, 4],
+					"cubes": [
+						{"origin": [-1.5, -21, 2.5], "size": [3, 18, 3], "uv": [12, 14]},
+						{"origin": [-2.5, -7, 4], "size": [5, 9, 0], "uv": [54, 13]}
+					]
+				},
+				{
+					"name": "4",
+					"parent": "base",
+					"pivot": [0, 2, -4]
+				},
+				{
+					"name": "iron_4",
+					"parent": "4",
+					"pivot": [0, 2, -4],
+					"cubes": [
+						{"origin": [-1.5, -15, -5.5], "size": [3, 12, 3], "uv": [36, 14]},
+						{"origin": [-2.5, -7, -4], "size": [5, 9, 0], "uv": [54, 13]}
+					]
+				}
+			]
+		}
+	]
+}

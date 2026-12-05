@@ -1,0 +1,80 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "wind_chimes:amethyst_chimes",
+            "materials": {
+				"default": "entity_alphatest"
+                        },
+            "textures": {
+                "default": "textures/entity/amethyst_chimes/amethyst_chimes",
+                "leash": "textures/entity/amethyst_chimes/amethyst_chimes_leash"
+
+            },
+            "geometry": {
+                "default": "geometry.amethyst_chimes",
+                "leash": "geometry.amethyst_chimes_leash"
+
+          
+             },
+            "animations": {
+                "cardinal_direction": "animation.dblocksapi.cardinal_direction",
+
+                "amethyst_chimes_spin": "animation.amethyst_chimes_spin", // idle spin
+
+                "amethyst_chimes_move": "animation.amethyst_chimes_move", // idle chimes movement
+                "amethyst_chimes_move_sounds": "animation.amethyst_chimes_move_sounds", // loop sounds
+
+                "amethyst_chimes_move_rain": "animation.amethyst_chimes_move_rain", // faster movement sounds
+                "amethyst_chimes_move_rain_sounds": "animation.amethyst_chimes_move_rain_sounds", // faster movement sounds
+
+                "amethyst_chimes_leashed": "animation.amethyst_chimes_leashed", // when the chimes are leashed
+                "amethyst_chimes_leashed_rain": "animation.amethyst_chimes_leashed_rain", // loop when leashed + rain
+                
+                "amethyst_chimes_unleash": "animation.amethyst_chimes_unleash", // unused
+
+                "amethyst_chimes_sparks": "animation.amethyst_chimes_sparks",
+
+                // Doesn't need animation controllers, DecoBlocksAPI does all the work
+                "amethyst_interact_0": "animation.amethyst_interact_0",
+                "amethyst_interact_1": "animation.amethyst_interact_1",
+                "amethyst_interact_2": "animation.amethyst_interact_2",
+                "amethyst_interact_3": "animation.amethyst_interact_3",
+
+
+                "amethyst_chimes_movement.controller": "controller.animation.amethyst_chimes_movement"
+               
+ },
+			"sound_effects": {
+    
+        "amethyst_chimes_0": "amethyst_chimes_0",
+        "amethyst_chimes_1": "amethyst_chimes_1",
+        "amethyst_chimes_2": "amethyst_chimes_2",
+        "amethyst_chimes_3": "amethyst_chimes_3",
+        "amethyst_chimes_4": "amethyst_chimes_4",
+        "amethyst_chimes_5": "amethyst_chimes_5"
+
+
+            },
+      "particle_effects": {
+        "amethyst_spark_0": "wind_chimes:amethyst_spark_0"
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.rotation = q.property('dblocksapi:cardinal_direction');",
+                    "v.is_raining = q.property('wind_chimes:is_raining');",
+                   // "v.lead_cat = q.property('lead:category');",
+                   // "v.lead_var = q.property('lead:variant');",
+                    "v.leash = q.property('lead:variant') == 1 && q.property('lead:category') == 0;"
+                ],
+                "animate": [
+                    "cardinal_direction", 
+                    "amethyst_chimes_movement.controller"
+                ]
+            },
+            "render_controllers": [
+                "controller.render.amethyst_chimes"    
+            ]
+        }
+    }
+}

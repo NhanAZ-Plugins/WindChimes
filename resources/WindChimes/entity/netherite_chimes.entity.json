@@ -1,0 +1,73 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "wind_chimes:netherite_chimes",
+            "materials": {
+                "default": "entity_alphatest"
+                        },
+            "textures": {
+                "default": "textures/entity/netherite_chimes/netherite_chimes",
+                "leash": "textures/entity/netherite_chimes/netherite_chimes_leash"
+            },
+            "geometry": {
+                "default": "geometry.netherite_chimes",
+                "leash": "geometry.netherite_chimes_leash"
+             },
+            "animations": {
+                "cardinal_direction": "animation.dblocksapi.cardinal_direction",
+
+                "netherite_chimes_spin": "animation.netherite_chimes_spin", // idle spin
+
+                "netherite_chimes_move": "animation.netherite_chimes_move", // idle chimes movement
+                "netherite_chimes_move_sounds": "animation.netherite_chimes_move_sounds", // loop sounds
+
+                "netherite_chimes_move_rain": "animation.netherite_chimes_move_rain", // faster movement sounds
+                "netherite_chimes_move_rain_sounds": "animation.netherite_chimes_move_rain_sounds", // faster movement sounds
+
+                "netherite_chimes_leashed": "animation.netherite_chimes_leashed", // when the chimes are leashed
+                "netherite_chimes_leashed_rain": "animation.netherite_chimes_leashed_rain", // loop when leashed + rain
+                
+                "netherite_chimes_unleash": "animation.netherite_chimes_unleash", // unused
+
+                // Doesn't need animation controllers, DecoBlocksAPI does all the work
+                "interact_0": "animation.interact_0",
+                "interact_1": "animation.interact_1",
+                "interact_2": "animation.interact_2",
+                "interact_3": "animation.interact_3",
+
+
+                "netherite_chimes_movement.controller": "controller.animation.netherite_chimes_movement"
+               
+ },
+			"sound_effects": {
+    
+        //objects
+        "netherite_chimes_0": "netherite_chimes_0",
+        "netherite_chimes_1": "netherite_chimes_1",
+        "netherite_chimes_2": "netherite_chimes_2",
+        "netherite_chimes_3": "netherite_chimes_3",
+        "netherite_chimes_4": "netherite_chimes_4",
+        "netherite_chimes_5": "netherite_chimes_5",
+        "netherite_chimes_6": "netherite_chimes_6",
+        "netherite_chimes_7": "netherite_chimes_7",
+        "netherite_chimes_8": "netherite_chimes_8"
+
+            },
+            "scripts": {
+                "pre_animation": [
+                    "v.rotation = q.property('dblocksapi:cardinal_direction');",
+                    "v.is_raining = q.property('wind_chimes:is_raining');",
+                   // "v.lead_cat = q.property('lead:category');",
+                   // "v.lead_var = q.property('lead:variant');",
+                    "v.leash = q.property('lead:variant') == 1 && q.property('lead:category') == 0;"
+                ],
+                "animate": [
+                    "cardinal_direction", 
+                    "netherite_chimes_movement.controller"
+                                ]
+            },
+            "render_controllers": ["controller.render.netherite_chimes"]
+        }
+    }
+}

@@ -1,0 +1,21 @@
+Wind Chimes Add-On by RenKoMC
+
+wind_chimes:itemGroup.name.copper_chimes=Cata-vento de cobre
+
+item.wind_chimes:iron_chimes=Cata-vento de ferro
+item.wind_chimes:gold_chimes=Cata-vento de ouro
+item.wind_chimes:amethyst_chimes=Cata-vento de ametista
+item.wind_chimes:netherite_chimes=§eCata-vento de netherite
+
+item.wind_chimes:bamboo_chimes=Cata-vento de bambu
+item.wind_chimes:carved_bamboo_chimes=Cata-vento de bambu entalhado
+
+item.wind_chimes:copper_chimes=Cata-vento de cobre
+item.wind_chimes:copper_chimes_exposed=Cata-vento de cobre exposto
+item.wind_chimes:copper_chimes_weathered=Cata-vento de cobre envelhecido
+item.wind_chimes:copper_chimes_oxidized=Cata-vento de cobre oxidado
+item.wind_chimes:waxed_copper_chimes=Cata-vento de cobre encerado
+
+item.wind_chimes:waxed_copper_chimes_exposed=Cata-vento de cobre exposto encerado
+item.wind_chimes:waxed_copper_chimes_weathered=Cata-vento de cobre envelhecido encerado
+item.wind_chimes:waxed_copper_chimes_oxidized=Cata-vento de cobre oxidado encerado

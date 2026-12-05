@@ -1,0 +1,30 @@
+{
+	"format_version": [ 1,1, 0 ],
+
+    // Plants
+   "wind_chimes:iron_chimes": {"sound": "chain"},
+   "wind_chimes:gold_chimes": {"sound": "chain"},
+   "wind_chimes:amethyst_chimes": {"sound": "chain"},
+   "wind_chimes:netherite_chimes": {"sound": "chain"},
+
+   "wind_chimes:copper_chimes": {"sound": "chain"},
+   "wind_chimes:copper_chimes_exposed": {"sound": "chain"},
+   "wind_chimes:copper_chimes_weathered": {"sound": "chain"},
+   "wind_chimes:copper_chimes_oxidized": {"sound": "chain"},
+
+   "wind_chimes:waxed_copper_chimes": {"sound": "chain"},
+   "wind_chimes:waxed_copper_chimes_exposed": {"sound": "chain"},
+   "wind_chimes:waxed_copper_chimes_weathered": {"sound": "chain"},
+   "wind_chimes:waxed_copper_chimes_oxidized": {"sound": "chain"},
+
+   "wind_chimes:bamboo_chimes": {"sound": "cherry_wood"},
+   "wind_chimes:carved_bamboo_chimes": {"sound": "cherry_wood"}
+
+
+
+        // nether_wood, cloth, hanging_sign, metal, copper, cherry_wood, mud_bricks, decorated_pot
+
+
+}
+
+
