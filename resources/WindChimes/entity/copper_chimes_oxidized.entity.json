@@ -65,7 +65,7 @@
             "scripts": {
                 "pre_animation": [
                     "v.rotation = q.body_y_rotation;",
-                    "v.is_raining = q.is_raining;",
+                    "v.is_raining = q.is_in_water_or_rain;",
                     "v.interacting = q.is_sitting;",
 
                     "v.age_0 = 0;",

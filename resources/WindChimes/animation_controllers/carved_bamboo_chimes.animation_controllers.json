@@ -40,7 +40,7 @@
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },
-        { "unleash": "v.leash == 0" },
+        { "default": "v.leash == 0" },
         { "leashed_rain": "v.is_raining == 1" }
       ]
     },
@@ -52,7 +52,7 @@
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },
-        { "unleash": "v.leash == 0" },
+        { "default": "v.leash == 0" },
         { "leashed": "v.is_raining == 0" }
       ]
     },
