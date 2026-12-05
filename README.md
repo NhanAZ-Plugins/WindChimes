@@ -1,17 +1,41 @@
 # WindChimes
 
-WindChimes is an Axolotl-PM plugin that registers the Wind Chimes decorative
-blocks through [AxolotlBucketLabs/Customies](https://github.com/AxolotlBucketLabs/Customies)
+![Wind Chimes preview](https://media.forgecdn.net/attachments/1453/787/mcpedl-png.png)
+
+WindChimes is an Axolotl-PM plugin that brings the Wind Chimes add-on to
+Axolotl-PM. It registers the decorative blocks through
+[AxolotlBucketLabs/Customies](https://github.com/AxolotlBucketLabs/Customies)
 and publishes the matching client resources through
 [ResourcePackManager](https://github.com/AxolotlBucketLabs/ResourcePackManager).
 
-The original input is the Bedrock add-on by RenKoMC. Its models, textures,
-translations, animation controllers, and pack metadata are adapted into a
-standalone Axolotl-PM resource pack. The supplied `DecoBlocksAPI` Behavior
-Pack is not a PHP runtime dependency and is not executed by Axolotl-PM. Its
-Wind Chimes behavior is reproduced natively in PHP instead. The unrelated
+RenKoMC created the original add-on. Visit the author's
+[CurseForge profile](https://www.curseforge.com/members/renkomc) or the
+[original CurseForge project](https://www.curseforge.com/minecraft-bedrock/addons/wind-chimes)
+for the original release, screenshots, and author notes.
+
+This port adapts the Bedrock add-on's models, textures, translations,
+animation controllers, and pack metadata into a standalone Axolotl-PM resource
+pack. Axolotl-PM does not execute the supplied `DecoBlocksAPI` Behavior Pack.
+The plugin reproduces its Wind Chimes behavior natively in PHP. The unrelated
 Beachside Furniture pack remains in the supplied source directory and is not
 bundled.
+
+## Original add-on reference
+
+The original CurseForge description presents Wind Chimes as interactive
+decorative blocks with material-specific sounds. The chimes sway, play ambient
+sounds, move faster in rain, and can be silenced or tied in supported states.
+This project uses those descriptions and the supplied resource pack as the
+reference for the Axolotl-PM port.
+
+![Wind Chimes materials](https://media.forgecdn.net/attachments/description/null/description_6b8c8776-df95-4b9d-b46f-896aaf9a48ae.png)
+
+![Wind Chimes interaction](https://media.forgecdn.net/attachments/description/null/description_6cd431f2-3121-4882-a90b-861c27409abe.png)
+
+![Wind Chimes rain behavior](https://media.forgecdn.net/attachments/description/null/description_4914a6f8-1f6f-449c-952a-46aebcf6ea9b.png)
+
+The images above are embedded from the original CurseForge description. They
+remain hosted by CurseForge and are not redistributed in this repository.
 
 ## Compatibility
 
@@ -42,6 +66,10 @@ block or entity sets the server entity's `SITTING` metadata flag for three
 seconds. The matching `interact_0` animation then plays the original
 interaction movement and sound. This preserves the add-on's visible and audio
 behavior without executing the supplied DecoBlocksAPI Behavior Pack.
+
+The original resource pack also contains leash and tied-state animation paths.
+The current Axolotl-PM port keeps those client animations, but actual lead
+attachment requires native leash support for custom entities in Axolotl-PM.
 
 ## Development
 
@@ -80,3 +108,7 @@ Bedrock behavior-pack dependency from the runtime pack, adds Customies block
 geometry metadata, and supplies the PHP bridge. The adapted assets remain
 under the same license. See `LICENSE` for the separation between bridge code
 and adapted assets.
+
+The project description and preview images were referenced from the
+[Wind Chimes CurseForge page](https://www.curseforge.com/minecraft-bedrock/addons/wind-chimes).
+Credit for the original add-on remains with RenKoMC.
