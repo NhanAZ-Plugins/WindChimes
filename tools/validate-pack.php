@@ -47,6 +47,20 @@ foreach ($requiredFiles as $relativePath) {
     }
 }
 
+$packIterator = new RecursiveIteratorIterator(
+    new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS),
+);
+foreach ($packIterator as $entry) {
+    if (!$entry instanceof SplFileInfo || !$entry->isFile() || !str_ends_with(strtolower($entry->getFilename()), ".json")) {
+        continue;
+    }
+
+    if ($entry->getSize() === 0) {
+        $relativePath = str_replace(DIRECTORY_SEPARATOR, "/", substr($entry->getPathname(), strlen($root) + 1));
+        $errors[] = "The JSON file $relativePath must not be empty.";
+    }
+}
+
 $manifest = $readObject($root . DIRECTORY_SEPARATOR . "manifest.json");
 $header = $manifest["header"] ?? null;
 if (!is_array($header) || !is_string($header["uuid"] ?? null) || preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i', $header["uuid"]) !== 1) {
