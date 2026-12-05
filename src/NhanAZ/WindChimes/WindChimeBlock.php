@@ -9,11 +9,18 @@ use pocketmine\block\BlockIdentifier;
 use pocketmine\block\BlockTypeInfo;
 use pocketmine\block\Transparent;
 use pocketmine\block\utils\SupportType;
+use pocketmine\item\Item;
 use pocketmine\math\AxisAlignedBB;
+use pocketmine\math\Vector3;
+use pocketmine\player\Player;
 
 final class WindChimeBlock extends Transparent
 {
-    public function __construct(BlockIdentifier $identifier, string $name)
+    public function __construct(
+        BlockIdentifier $identifier,
+        private readonly string $customIdentifier,
+        string $name,
+    )
     {
         parent::__construct(
             $identifier,
@@ -31,5 +38,24 @@ final class WindChimeBlock extends Transparent
     public function getSupportType(int $facing): SupportType
     {
         return SupportType::NONE;
+    }
+
+    public function getCustomIdentifier(): string
+    {
+        return $this->customIdentifier;
+    }
+
+    public function onInteract(
+        Item $item,
+        int $face,
+        Vector3 $clickVector,
+        ?Player $player = null,
+        array &$returnedItems = [],
+    ): bool {
+        if ($player === null) {
+            return false;
+        }
+
+        return WindChimeEntity::ringAtBlock($this);
     }
 }

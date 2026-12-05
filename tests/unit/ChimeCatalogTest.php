@@ -32,4 +32,15 @@ final class ChimeCatalogTest extends TestCase
             self::assertNotSame("", $definition["texture"]);
         }
     }
+
+    public function testEveryDefinitionHasAnEntityBinding(): void
+    {
+        $definitions = ChimeCatalog::definitions();
+        $entityIdentifiers = array_column($definitions, "entityIdentifier");
+
+        self::assertCount(10, array_unique($entityIdentifiers));
+        foreach ($definitions as $definition) {
+            self::assertTrue(class_exists($definition["entity"]));
+        }
+    }
 }

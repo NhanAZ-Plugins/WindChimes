@@ -13,6 +13,7 @@
         "bamboo_chimes_move_sounds"
       ],
       "transitions": [
+        { "interaction": "v.interacting == 1" },
         { "leashed": "v.leash == 1 && v.is_raining == 0" },
         { "rain_on": "v.leash == 0 && v.is_raining == 1" }
       ]
@@ -26,6 +27,7 @@
         "bamboo_chimes_move_rain_sounds"
       ],
       "transitions": [
+        { "interaction": "v.interacting == 1" },
         { "leashed_rain": "v.leash == 1 && v.is_raining == 1" },
         { "default": "v.is_raining == 0" }
       ]
@@ -39,6 +41,7 @@
         "bamboo_chimes_leashed"
       ],
       "transitions": [
+        { "interaction": "v.interacting == 1" },
         { "unleash": "v.leash == 0" },
         { "leashed_rain": "v.is_raining == 1" }
       ]
@@ -50,8 +53,17 @@
         "bamboo_chimes_leashed_rain"
       ],
       "transitions": [
+        { "interaction": "v.interacting == 1" },
         { "unleash": "v.leash == 0" },
         { "leashed": "v.is_raining == 0" }
+      ]
+    },
+
+    "interaction": {
+      "blend_transition": 0.1,
+      "animations": ["bamboo_interact_0"],
+      "transitions": [
+        { "default": "v.interacting == 0" }
       ]
     }
   }

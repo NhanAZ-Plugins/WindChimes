@@ -7,7 +7,7 @@
                 "root": {
                     "rotation": [
                         0,
-                        "v.rotation == 'north' ? 0 : (v.rotation == 'south' ? -180 : (v.rotation == 'west' ? 270 : (v.rotation == 'east' ? 90 : 0)))",
+                        "v.rotation",
                         0
                     ]
                 }

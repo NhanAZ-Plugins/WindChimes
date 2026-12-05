@@ -6,11 +6,12 @@ and publishes the matching client resources through
 [ResourcePackManager](https://github.com/AxolotlBucketLabs/ResourcePackManager).
 
 The original input is the Bedrock add-on by RenKoMC. Its models, textures,
-translations, and pack metadata are adapted into a standalone Axolotl-PM
-resource pack. The supplied `DecoBlocksAPI` Behavior Pack is not a PHP runtime
-dependency and is not executed by Axolotl-PM. Block registration and lifecycle
-are implemented natively in this project instead. The unrelated Beachside
-Furniture pack remains in the supplied source directory and is not bundled.
+translations, animation controllers, and pack metadata are adapted into a
+standalone Axolotl-PM resource pack. The supplied `DecoBlocksAPI` Behavior
+Pack is not a PHP runtime dependency and is not executed by Axolotl-PM. Its
+Wind Chimes behavior is reproduced natively in PHP instead. The unrelated
+Beachside Furniture pack remains in the supplied source directory and is not
+bundled.
 
 ## Compatibility
 
@@ -28,12 +29,19 @@ The plugin registers fourteen single-state decorative blocks:
 - waxed variants of all four copper stages.
 - bamboo and carved bamboo chimes.
 
-The source assets include Bedrock animation and entity definitions for the
-original add-on. Axolotl-PM's Customies block palette uses the extracted block
-geometry directly, while the server-side behavior remains the native custom
-block lifecycle. The original Bedrock-only entity animation controllers are
-retained in the source pack for attribution but are not required to register
-the PHP blocks.
+The source assets include the original Bedrock entity definitions and
+animation controllers. Axolotl-PM registers one Customies actor for each
+visual model, then creates the matching entity when a chime block is placed.
+The entity stores its source block coordinates, removes itself when that block
+is gone, and is saved with its chunk.
+
+The original pack's ambient behavior is client-side. The idle animation
+controllers play sounds while the entity is rendered in a player's view, and
+their rain states use the Bedrock `q.is_raining` query. A right-click on the
+block or entity sets the server entity's `SITTING` metadata flag for three
+seconds. The matching `interact_0` animation then plays the original
+interaction movement and sound. This preserves the add-on's visible and audio
+behavior without executing the supplied DecoBlocksAPI Behavior Pack.
 
 ## Development
 

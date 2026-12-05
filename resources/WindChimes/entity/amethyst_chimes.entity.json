@@ -61,11 +61,10 @@
             },
             "scripts": {
                 "pre_animation": [
-                    "v.rotation = q.property('dblocksapi:cardinal_direction');",
-                    "v.is_raining = q.property('wind_chimes:is_raining');",
-                   // "v.lead_cat = q.property('lead:category');",
-                   // "v.lead_var = q.property('lead:variant');",
-                    "v.leash = q.property('lead:variant') == 1 && q.property('lead:category') == 0;"
+                    "v.rotation = q.body_y_rotation;",
+                    "v.is_raining = q.is_raining;",
+                    "v.interacting = q.is_sitting;",
+                    "v.leash = q.is_leashed;"
                 ],
                 "animate": [
                     "cardinal_direction", 

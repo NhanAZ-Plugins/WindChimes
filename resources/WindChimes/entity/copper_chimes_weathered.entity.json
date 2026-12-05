@@ -64,18 +64,17 @@
             },
             "scripts": {
                 "pre_animation": [
-                    "v.rotation = q.property('dblocksapi:cardinal_direction');",
-                    "v.is_raining = q.property('wind_chimes:is_raining');",
+                    "v.rotation = q.body_y_rotation;",
+                    "v.is_raining = q.is_raining;",
+                    "v.interacting = q.is_sitting;",
 
-                    "v.age_0 = q.property('dBlocksApi:age_bit') == 0;",
-                    "v.age_1 = q.property('dBlocksApi:age_bit') == 1;",
-                    "v.age_2 = q.property('dBlocksApi:age_bit') == 2;",
-                    "v.age_3 = q.property('dBlocksApi:age_bit') == 3;",
+                    "v.age_0 = 0;",
+                    "v.age_1 = 0;",
+                    "v.age_2 = 0;",
+                    "v.age_3 = 0;",
 
 
-                   // "v.lead_cat = q.property('lead:category');",
-                   // "v.lead_var = q.property('lead:variant');",
-                    "v.leash = q.property('lead:variant') == 1 && q.property('lead:category') == 0;"
+                    "v.leash = q.is_leashed;"
                 ],
                 "animate": [
                     "cardinal_direction", 
