@@ -87,9 +87,18 @@ seconds. The matching `interact_0` animation then plays the original
 interaction movement and sound. This preserves the add-on's visible and audio
 behavior without executing the supplied DecoBlocksAPI Behavior Pack.
 
-The original resource pack also contains leash and tied-state animation paths.
-The current Axolotl-PM port keeps those client animations, but actual lead
-attachment requires native leash support for custom entities in Axolotl-PM.
+String interactions now drive the original tied and silenced state through the
+plugin bridge. The first string interaction attaches the chime to the player,
+sets the entity's `LEASHED` flag, sends the player's runtime ID through
+`LEAD_HOLDER_EID`, and activates the existing leash animations. A second
+string interaction detaches and unsilences the chime.
+
+The runtime ID is only used for current network sessions. The entity stores the
+holder UUID and tied state in NBT, clears the runtime holder when the player
+leaves or changes world, and restores it when that player returns to the chime's
+world. String is consumed in survival modes and is not consumed in creative.
+This is implemented at plugin level because Customies provides registration,
+not leash lifecycle behavior.
 
 ## Development
 

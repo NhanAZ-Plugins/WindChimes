@@ -10,6 +10,7 @@ use pocketmine\block\BlockTypeInfo;
 use pocketmine\block\Transparent;
 use pocketmine\block\utils\SupportType;
 use pocketmine\item\Item;
+use pocketmine\item\VanillaItems;
 use pocketmine\math\AxisAlignedBB;
 use pocketmine\math\Vector3;
 use pocketmine\player\Player;
@@ -54,6 +55,10 @@ final class WindChimeBlock extends Transparent
     ): bool {
         if ($player === null) {
             return false;
+        }
+
+        if ($item->equals(VanillaItems::STRING())) {
+            return WindChimeEntity::toggleStringAtBlock($this, $player);
         }
 
         return WindChimeEntity::ringAtBlock($this);
