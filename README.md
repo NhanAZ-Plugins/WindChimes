@@ -28,11 +28,15 @@ sounds, move faster in rain, and can be silenced or tied in supported states.
 This project uses those descriptions and the supplied resource pack as the
 reference for the Axolotl-PM port.
 
-![Wind Chimes materials](https://media.forgecdn.net/attachments/description/null/description_6b8c8776-df95-4b9d-b46f-896aaf9a48ae.png)
+### Original gallery
 
-![Wind Chimes interaction](https://media.forgecdn.net/attachments/description/null/description_6cd431f2-3121-4882-a90b-861c27409abe.png)
-
-![Wind Chimes rain behavior](https://media.forgecdn.net/attachments/description/null/description_4914a6f8-1f6f-449c-952a-46aebcf6ea9b.png)
+| Preview | Preview |
+| --- | --- |
+| ![Wind Chimes preview 01](https://media.forgecdn.net/attachments/description/null/description_6b8c8776-df95-4b9d-b46f-896aaf9a48ae.png) | ![Wind Chimes preview 02](https://media.forgecdn.net/attachments/description/null/description_6cd431f2-3121-4882-a90b-861c27409abe.png) |
+| ![Wind Chimes preview 03](https://media.forgecdn.net/attachments/description/null/description_4914a6f8-1f6f-449c-952a-46aebcf6ea9b.png) | ![Wind Chimes preview 04](https://media.forgecdn.net/attachments/description/null/description_8aa48dd2-4b1f-46f2-a260-089a38c8204e.png) |
+| ![Wind Chimes preview 05](https://media.forgecdn.net/attachments/description/null/description_7d4f24c1-0286-409b-a6c2-1e5643a378a3.png) | ![Wind Chimes preview 06](https://media.forgecdn.net/attachments/description/null/description_5d536b96-fc7b-40e5-a9b3-5e565b9d9571.png) |
+| ![Wind Chimes preview 07](https://media.forgecdn.net/attachments/description/null/description_d38e5359-85af-45c6-8ffb-adb88ba556fa.png) | ![Wind Chimes preview 08](https://media.forgecdn.net/attachments/description/null/description_42489945-77ee-411f-95a3-f739c5147748.png) |
+| ![Wind Chimes preview 09](https://media.forgecdn.net/attachments/description/null/description_26b6c29a-2ff9-455c-90f9-4371c33f4b11.png) | ![Wind Chimes preview 10](https://media.forgecdn.net/attachments/description/null/description_baee0edb-3be8-4d17-8d31-e45a9c29ca3a.png) |
 
 The images above are embedded from the original CurseForge description. They
 remain hosted by CurseForge and are not redistributed in this repository.
