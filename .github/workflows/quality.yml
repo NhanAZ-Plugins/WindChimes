@@ -59,16 +59,16 @@ jobs:
           persist-credentials: false
 
       - name: Install locked project dependencies
-        run: composer install --no-interaction --prefer-dist --no-progress
+        run: composer install --no-interaction --prefer-dist --no-progress --ignore-platform-reqs
 
       - name: Install Customies dependencies
-        run: composer install --working-dir=.dependencies/Customies --no-dev --no-interaction --prefer-dist --no-progress
+        run: composer install --working-dir=.dependencies/Customies --no-dev --no-interaction --prefer-dist --no-progress --ignore-platform-reqs
 
       - name: Install Axolotl-PM dependencies
-        run: composer install --working-dir=.dependencies/Axolotl-PM --no-dev --no-interaction --prefer-dist --no-progress --ignore-platform-req=ext-webrtc
+        run: composer install --working-dir=.dependencies/Axolotl-PM --no-dev --no-interaction --prefer-dist --no-progress --ignore-platform-reqs
 
       - name: Install DevTools dependencies
-        run: composer install --working-dir=.dependencies/DevTools --no-interaction --prefer-dist --no-progress --no-scripts --no-plugins --ignore-platform-req=ext-webrtc
+        run: composer install --working-dir=.dependencies/DevTools --no-interaction --prefer-dist --no-progress --no-scripts --no-plugins --ignore-platform-reqs
 
       - name: Prepare Composer virions
         run: php .dependencies/DevTools/bin/devtools.php prepare --project="$PWD" --virions="$PWD/.devtools-virions" --json
