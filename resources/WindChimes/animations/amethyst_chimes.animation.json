@@ -924,11 +924,6 @@
 				"iron_2": {
 					"rotation": [0, 0, 0]
 				}
-			},
-			"sound_effects": {
-				"0.0417": {
-					"effect": "amethyst_chimes_2"
-				}
 			}
 		},
 		"animation.amethyst_chimes_leashed_rain": {
@@ -1145,11 +1140,6 @@
 				},
 				"iron_4": {
 					"rotation": [0, 0, 0]
-				}
-			},
-			"sound_effects": {
-				"0.0833": {
-					"effect": "amethyst_chimes_2"
 				}
 			}
 		},

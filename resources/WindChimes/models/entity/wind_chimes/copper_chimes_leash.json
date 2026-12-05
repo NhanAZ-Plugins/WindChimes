@@ -74,6 +74,14 @@
 					"name": "iron_4",
 					"parent": "4",
 					"pivot": [0, 2, -3.5]
+				},
+				{
+					"name": "binding_knot",
+					"parent": "base",
+					"pivot": [0, 0, 0],
+					"cubes": [
+						{"origin": [-9.55,-13,0.05], "size": [5,7,0], "uv": [0,45]}
+					]
 				}
 			]
 		}

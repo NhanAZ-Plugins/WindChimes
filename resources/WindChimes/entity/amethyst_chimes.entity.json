@@ -64,7 +64,7 @@
                     "v.rotation = q.body_y_rotation;",
                     "v.is_raining = q.is_in_water_or_rain;",
                     "v.interacting = q.is_sitting;",
-                    "v.leash = q.is_leashed;"
+                    "v.leash = q.variant == 1 || q.is_leashed;"
                 ],
                 "animate": [
                     "cardinal_direction", 
@@ -72,7 +72,7 @@
                 ]
             },
             "render_controllers": [
-                "controller.render.amethyst_chimes"    
+                "controller.render.amethyst_chimes"
             ]
         }
     }

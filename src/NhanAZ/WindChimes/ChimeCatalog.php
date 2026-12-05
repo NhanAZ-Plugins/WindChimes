@@ -4,14 +4,15 @@ declare(strict_types=1);
 
 namespace NhanAZ\WindChimes;
 
-use AxolotlBucketLabs\Customies\Block\BlockDefinition;
-use AxolotlBucketLabs\Customies\Block\BlockMaterialInstance;
-use AxolotlBucketLabs\Customies\Block\BlockPalette;
 use AxolotlBucketLabs\Customies\Entity\EntityDefinition;
 use AxolotlBucketLabs\Customies\Item\CreativeInventoryInfo;
-use AxolotlBucketLabs\Customies\Registry\BlockRegistry;
+use AxolotlBucketLabs\Customies\Item\ItemComponents;
+use AxolotlBucketLabs\Customies\Item\ItemDefinition;
 use AxolotlBucketLabs\Customies\Registry\EntityRegistry;
-use pocketmine\block\BlockIdentifier;
+use AxolotlBucketLabs\Customies\Registry\ItemRegistry;
+use pocketmine\block\Block;
+use pocketmine\item\ItemIdentifier;
+use pocketmine\item\StringToItemParser;
 use pocketmine\inventory\CreativeCategory;
 
 final class ChimeCatalog
@@ -28,6 +29,14 @@ final class ChimeCatalog
      */
     private const DEFINITIONS = [
         [
+            "identifier" => "wind_chimes:amethyst_chimes",
+            "name" => "Amethyst Wind Chime",
+            "geometry" => "geometry.amethyst_chimes",
+            "texture" => "wind_chimes:amethyst_chimes",
+            "entityIdentifier" => "wind_chimes:amethyst_chimes",
+            "entity" => AmethystChimeEntity::class,
+        ],
+        [
             "identifier" => "wind_chimes:iron_chimes",
             "name" => "Iron Wind Chime",
             "geometry" => "geometry.iron_chimes",
@@ -42,14 +51,6 @@ final class ChimeCatalog
             "texture" => "wind_chimes:gold_chimes",
             "entityIdentifier" => "wind_chimes:gold_chimes",
             "entity" => GoldChimeEntity::class,
-        ],
-        [
-            "identifier" => "wind_chimes:amethyst_chimes",
-            "name" => "Amethyst Wind Chime",
-            "geometry" => "geometry.amethyst_chimes",
-            "texture" => "wind_chimes:amethyst_chimes",
-            "entityIdentifier" => "wind_chimes:amethyst_chimes",
-            "entity" => AmethystChimeEntity::class,
         ],
         [
             "identifier" => "wind_chimes:netherite_chimes",
@@ -156,6 +157,13 @@ final class ChimeCatalog
         return self::DEFINITIONS;
     }
 
+    public static function itemForIdentifier(string $identifier): ?WindChimeItem
+    {
+        $item = StringToItemParser::getInstance()->parse($identifier);
+
+        return $item instanceof WindChimeItem ? $item : null;
+    }
+
     public static function registerEntities(EntityRegistry $entities): void
     {
         $registered = [];
@@ -172,48 +180,47 @@ final class ChimeCatalog
         }
     }
 
-    public static function spawnEntityForBlock(WindChimeBlock $block, float $yaw = 0.0): ?WindChimeEntity
+    public static function registerItems(ItemRegistry $items): void
     {
-        foreach ($block->getPosition()->getWorld()->getEntities() as $entity) {
-            if ($entity instanceof WindChimeEntity && $entity->matchesBlock($block)) {
-                return $entity;
-            }
-        }
-
-        return match ($block->getCustomIdentifier()) {
-            "wind_chimes:iron_chimes" => IronChimeEntity::fromBlock($block, $yaw),
-            "wind_chimes:gold_chimes" => GoldChimeEntity::fromBlock($block, $yaw),
-            "wind_chimes:amethyst_chimes" => AmethystChimeEntity::fromBlock($block, $yaw),
-            "wind_chimes:netherite_chimes" => NetheriteChimeEntity::fromBlock($block, $yaw),
-            "wind_chimes:bamboo_chimes" => BambooChimeEntity::fromBlock($block, $yaw),
-            "wind_chimes:carved_bamboo_chimes" => CarvedBambooChimeEntity::fromBlock($block, $yaw),
-            "wind_chimes:copper_chimes", "wind_chimes:waxed_copper_chimes" => CopperChimeEntity::fromBlock($block, $yaw),
-            "wind_chimes:copper_chimes_exposed", "wind_chimes:waxed_copper_chimes_exposed" => ExposedCopperChimeEntity::fromBlock($block, $yaw),
-            "wind_chimes:copper_chimes_weathered", "wind_chimes:waxed_copper_chimes_weathered" => WeatheredCopperChimeEntity::fromBlock($block, $yaw),
-            "wind_chimes:copper_chimes_oxidized", "wind_chimes:waxed_copper_chimes_oxidized" => OxidizedCopperChimeEntity::fromBlock($block, $yaw),
-            default => null,
-        };
-    }
-
-    public static function register(BlockRegistry $blocks): void
-    {
+        // Customies uses the first registered item as the group icon.
+        $creativeInfo = new CreativeInventoryInfo(category: CreativeCategory::ITEMS, groupName: "Wind Chimes");
         foreach (self::DEFINITIONS as $definition) {
-            $palette = BlockPalette::customGeometry(
-                geometryIdentifier: $definition["geometry"],
-                materials: [
-                    "*" => BlockMaterialInstance::opaque($definition["texture"]),
-                ],
-            );
-            $blocks->register(new BlockDefinition(
+            $items->register(new ItemDefinition(
                 identifier: $definition["identifier"],
-                factory: static fn(int $typeId): WindChimeBlock => new WindChimeBlock(
-                    new BlockIdentifier($typeId),
-                    $definition["identifier"],
+                factory: static fn(int $typeId): WindChimeItem => new WindChimeItem(
+                    new ItemIdentifier($typeId),
                     $definition["name"],
+                    $definition["identifier"],
                 ),
-                palette: $palette,
-                creativeInfo: new CreativeInventoryInfo(category: CreativeCategory::NATURE),
+                components: ItemComponents::create()
+                    ->icon($definition["identifier"]),
+                creativeInfo: $creativeInfo,
             ));
         }
+    }
+
+    public static function spawnEntityAtSupport(string $identifier, Block $support, float $yaw = 0.0): ?WindChimeEntity
+    {
+        if (WindChimeEntity::findAtSupport($support) !== null) {
+            return null;
+        }
+
+        $entity = match ($identifier) {
+            "wind_chimes:iron_chimes" => IronChimeEntity::fromSupport($support, $identifier, $yaw),
+            "wind_chimes:gold_chimes" => GoldChimeEntity::fromSupport($support, $identifier, $yaw),
+            "wind_chimes:amethyst_chimes" => AmethystChimeEntity::fromSupport($support, $identifier, $yaw),
+            "wind_chimes:netherite_chimes" => NetheriteChimeEntity::fromSupport($support, $identifier, $yaw),
+            "wind_chimes:bamboo_chimes" => BambooChimeEntity::fromSupport($support, $identifier, $yaw),
+            "wind_chimes:carved_bamboo_chimes" => CarvedBambooChimeEntity::fromSupport($support, $identifier, $yaw),
+            "wind_chimes:copper_chimes", "wind_chimes:waxed_copper_chimes" => CopperChimeEntity::fromSupport($support, $identifier, $yaw),
+            "wind_chimes:copper_chimes_exposed", "wind_chimes:waxed_copper_chimes_exposed" => ExposedCopperChimeEntity::fromSupport($support, $identifier, $yaw),
+            "wind_chimes:copper_chimes_weathered", "wind_chimes:waxed_copper_chimes_weathered" => WeatheredCopperChimeEntity::fromSupport($support, $identifier, $yaw),
+            "wind_chimes:copper_chimes_oxidized", "wind_chimes:waxed_copper_chimes_oxidized" => OxidizedCopperChimeEntity::fromSupport($support, $identifier, $yaw),
+            default => null,
+        };
+
+        $entity?->spawnToAll();
+
+        return $entity;
     }
 }

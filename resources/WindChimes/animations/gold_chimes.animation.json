@@ -901,11 +901,6 @@
 				"iron_2": {
 					"rotation": [0, 0, 0]
 				}
-			},
-			"sound_effects": {
-				"0.0417": {
-					"effect": "gold_chimes_5"
-				}
 			}
 		},
 		"animation.gold_chimes_leashed_rain": {
@@ -1122,11 +1117,6 @@
 				},
 				"iron_4": {
 					"rotation": [0, 0, 0]
-				}
-			},
-			"sound_effects": {
-				"0.0833": {
-					"effect": "gold_chimes_5"
 				}
 			}
 		},

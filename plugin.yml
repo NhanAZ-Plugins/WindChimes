@@ -1,9 +1,18 @@
 name: WindChimes
 main: NhanAZ\WindChimes\WindChimes
-version: 1.0.2
+version: 1.0.0
 api: [5.0.0]
 load: STARTUP
 author: NhanAZ
 depend:
   - Customies
-description: Wind Chimes decorative blocks for Axolotl-PM.
+description: Wind Chimes decorative items and entities for Axolotl-PM.
+commands:
+  chimeoxidize:
+    description: Advance the copper chime you are looking at by one oxidation stage.
+    usage: "/chimeoxidize"
+    permission: windchimes.command.oxidize
+permissions:
+  windchimes.command.oxidize:
+    description: Allows testing oxidation on a copper chime.
+    default: op

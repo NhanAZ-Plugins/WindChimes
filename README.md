@@ -3,7 +3,7 @@
 ![Wind Chimes preview](https://media.forgecdn.net/attachments/1453/787/mcpedl-png.png)
 
 WindChimes is an Axolotl-PM plugin that brings the Wind Chimes add-on to
-Axolotl-PM. It registers the decorative blocks through
+Axolotl-PM. It registers decorative items and visual entities through
 [AxolotlBucketLabs/Customies](https://github.com/AxolotlBucketLabs/Customies)
 and publishes the matching client resources through
 [ResourcePackManager](https://github.com/AxolotlBucketLabs/ResourcePackManager).
@@ -23,7 +23,7 @@ bundled.
 ## Original add-on reference
 
 The original CurseForge description presents Wind Chimes as interactive
-decorative blocks with material-specific sounds. The chimes sway, play ambient
+decorations with material-specific sounds. The chimes sway, play ambient
 sounds, move faster in rain, and can be silenced or tied in supported states.
 This project uses those descriptions and the supplied resource pack as the
 reference for the Axolotl-PM port.
@@ -66,7 +66,9 @@ remain hosted by CurseForge and are not redistributed in this repository.
 - A server resource-pack stack is enabled.
 - The server's `force_resources` setting is respected.
 
-The plugin registers fourteen single-state decorative blocks:
+The plugin registers fourteen chime items and their matching visual entities.
+The creative Items tab lists them in one "Wind Chimes" group with an
+amethyst chime icon.
 
 - iron, gold, amethyst, and netherite chimes.
 - copper, exposed, weathered, and oxidized copper chimes.
@@ -75,30 +77,56 @@ The plugin registers fourteen single-state decorative blocks:
 
 The source assets include the original Bedrock entity definitions and
 animation controllers. Axolotl-PM registers one Customies actor for each
-visual model, then creates the matching entity when a chime block is placed.
-The entity stores its source block coordinates, removes itself when that block
+visual model, then creates the matching entity when a chime item is placed.
+The item-plus-entity implementation avoids custom block palettes, which are
+not currently reliable for all retail Bedrock clients on Axolotl-PM. The
+entity stores the supporting block coordinates, removes itself when that block
 is gone, and is saved with its chunk.
 
-The original pack's ambient behavior is client-side. The idle animation
-controllers play sounds while the entity is rendered in a player's view, and
-their rain states use the Bedrock `q.is_raining` query. A right-click on the
-block or entity sets the server entity's `SITTING` metadata flag for three
-seconds. The matching `interact_0` animation then plays the original
-interaction movement and sound. This preserves the add-on's visible and audio
-behavior without executing the supplied DecoBlocksAPI Behavior Pack.
+Use a chime item on the bottom face of a block to hang it. Each block supports
+one chime. The hook sits against the underside of the block. The visual
+entity has no client selection box or placement collision.
 
-String interactions now drive the original tied and silenced state through the
-plugin bridge. The first string interaction attaches the chime to the player,
-sets the entity's `LEASHED` flag, sends the player's runtime ID through
-`LEAD_HOLDER_EID`, and activates the existing leash animations. A second
-string interaction detaches and unsilences the chime.
+The resource pack plays chime sounds during idle, rain, and interaction
+animations. Its sound definitions set a fade between 2 and 7 blocks.
+Aim at the chime or use the underside of its supporting block to interact.
+Use an empty hand to ring an untied chime.
 
-The runtime ID is only used for current network sessions. The entity stores the
-holder UUID and tied state in NBT, clears the runtime holder when the player
-leaves or changes world, and restores it when that player returns to the chime's
-world. String is consumed in survival modes and is not consumed in creative.
-This is implemented at plugin level because Customies provides registration,
-not leash lifecycle behavior.
+Use String to tie and mute copper and the other supported chimes. The
+original add-on leaves amethyst chimes untied. Use an empty hand to untie a
+chime.
+
+Use a honeycomb on a copper chime to wax it at its current oxidation stage.
+An axe removes wax on the first use and scrapes back one oxidation stage
+per use on unwaxed copper. Unwaxed chimes can advance one stage at a time
+while their chunk ticks. Changing wax or oxidation keeps a chime's tie.
+Operators can look at a copper chime within five blocks and use
+`/chimeoxidize` to try advancing it one stage immediately. Wax blocks
+the command's oxidation attempt. Waxing, removing wax, and scraping play
+distinct sounds and show orange, white, and green particles respectively.
+
+The entity stays anchored during water flow and explosions and ignores
+damage. Cutting the chime or breaking its support removes it and stops
+its current sound.
+
+In Survival and Adventure, waxing and tying use one item. A successful
+scrape or cut costs tool durability. Untying returns the stored String,
+and cutting the chime or breaking its support drops the chime item and
+any stored String. Creative uses no items or tool durability. Removing
+or untying a chime in Creative produces no drops, even if it held stored
+String. Spectators cannot change chimes.
+
+The `allow-shears-harvest` setting controls cutting. Breaking the support
+removes the chime when the server allows the block break.
+
+The default configuration is:
+
+```yaml
+allow-shears-harvest: true
+```
+
+Set `allow-shears-harvest` to `false` when a server wants only its normal
+region-protection rules to control chime removal.
 
 ## Development
 
@@ -115,6 +143,7 @@ Build the PHAR with DevTools 4.1.3:
 
 ```powershell
 php .dependencies/DevTools/bin/devtools.php prepare --project="$PWD" --virions="$PWD/.devtools-virions" --json
+php -d phar.readonly=0 .dependencies/DevTools/bin/devtools.php build --project="$PWD" --virions="$PWD/.devtools-virions" --out="$PWD/build" --overwrite
 ```
 
 The repository workflow performs the complete dependency checkout, PHPStan
@@ -125,18 +154,17 @@ Level Max analysis, tests, pack validation, and DevTools build.
 1. Install `Customies.phar` on the server.
 2. Install `WindChimes.phar` from a successful build.
 3. Restart the server and accept the resource pack when the client prompts.
-4. Find the chimes in the creative Nature category, or obtain them through
-   the corresponding custom block identifier.
+4. Find the chimes in the creative Items category, or obtain them through
+   the corresponding item identifier.
 
 ## Attribution and licensing
 
-The original Bedrock asset license is preserved at
-`resources/WindChimes/LICENSE.txt`:
-`CC BY-NC-SA 4.0`, © RenKoMC. This fork changes the pack manifest, removes the
-Bedrock behavior-pack dependency from the runtime pack, adds Customies block
-geometry metadata, and supplies the PHP bridge. The adapted assets remain
-under the same license. See `LICENSE` for the separation between bridge code
-and adapted assets.
+RenKoMC's original Bedrock assets and the adapted resource pack use
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+The port adapts the manifest, entity data, animations, sound samples, and
+copper binding model. The PHP bridge implements the behavior on Axolotl-PM
+and uses GPL-3.0-only. See [LICENSE](LICENSE) and the
+[original asset notice](resources/WindChimes/LICENSE.txt).
 
 The project description and preview images were referenced from the
 [Wind Chimes CurseForge page](https://www.curseforge.com/minecraft-bedrock/addons/wind-chimes).

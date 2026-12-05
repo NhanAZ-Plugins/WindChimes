@@ -915,7 +915,7 @@
 					"effect": "netherite_chimes_1"
 				},
 				"1.7917": {
-					"effect": "netherite_chimes_5"
+					"effect": "netherite_chimes_1"
 				},
 				"5.5": {
 					"effect": "netherite_chimes_4"
@@ -969,13 +969,13 @@
 					"effect": "netherite_chimes_0"
 				},
 				"47.7083": {
-					"effect": "netherite_chimes_6"
+					"effect": "netherite_chimes_2"
 				},
 				"49.7917": {
 					"effect": "netherite_chimes_4"
 				},
 				"51.5833": {
-					"effect": "netherite_chimes_5"
+					"effect": "netherite_chimes_1"
 				},
 				"55.2917": {
 					"effect": "netherite_chimes_3"
@@ -1062,11 +1062,6 @@
 				},
 				"iron_2": {
 					"rotation": [0, 0, 0]
-				}
-			},
-			"sound_effects": {
-				"0.0417": {
-					"effect": "netherite_chimes_4"
 				}
 			}
 		},
@@ -1253,14 +1248,9 @@
 				"iron_4": {
 					"rotation": [0, 0, 0]
 				}
-			},
-			"sound_effects": {
-				"0.0833": {
-					"effect": "netherite_chimes_0"
-				}
 			}
 		},
-		"animation.interact_0": {
+		"animation.wind_chimes.netherite.interact_0": {
 			"animation_length": 3,
 			"bones": {
 				"3": {
@@ -1442,7 +1432,7 @@
 				}
 			}
 		},
-		"animation.interact_1": {
+		"animation.netherite_interact_1": {
 			"animation_length": 3,
 			"bones": {
 				"base": {
@@ -1513,7 +1503,7 @@
 				}
 			}
 		},
-		"animation.interact_2": {
+		"animation.netherite_interact_2": {
 			"animation_length": 3,
 			"bones": {
 				"base": {
@@ -1651,7 +1641,7 @@
 				}
 			}
 		},
-		"animation.interact_3": {
+		"animation.netherite_interact_3": {
 			"animation_length": 3.0833,
 			"bones": {
 				"base": {

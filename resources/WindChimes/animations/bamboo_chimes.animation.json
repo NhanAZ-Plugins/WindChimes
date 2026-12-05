@@ -1245,11 +1245,6 @@
 				"iron_2": {
 					"rotation": [0, 0, 0]
 				}
-			},
-			"sound_effects": {
-				"0.2917": {
-					"effect": "bamboo_chimes_5"
-				}
 			}
 		},
 		"animation.bamboo_chimes_leaf": {
@@ -1342,11 +1337,6 @@
 				},
 				"iron_4": {
 					"rotation": [0, 0, 0]
-				}
-			},
-			"sound_effects": {
-				"0.3333": {
-					"effect": "bamboo_chimes_3"
 				}
 			}
 		},

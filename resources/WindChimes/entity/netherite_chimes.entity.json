@@ -30,11 +30,10 @@
                 
                 "netherite_chimes_unleash": "animation.netherite_chimes_unleash", // unused
 
-                // Doesn't need animation controllers, DecoBlocksAPI does all the work
-                "interact_0": "animation.interact_0",
-                "interact_1": "animation.interact_1",
-                "interact_2": "animation.interact_2",
-                "interact_3": "animation.interact_3",
+                "wind_chimes_interact": "animation.wind_chimes.netherite.interact_0",
+                "netherite_interact_1": "animation.netherite_interact_1",
+                "netherite_interact_2": "animation.netherite_interact_2",
+                "netherite_interact_3": "animation.netherite_interact_3",
 
 
                 "netherite_chimes_movement.controller": "controller.animation.netherite_chimes_movement"
@@ -47,11 +46,7 @@
         "netherite_chimes_1": "netherite_chimes_1",
         "netherite_chimes_2": "netherite_chimes_2",
         "netherite_chimes_3": "netherite_chimes_3",
-        "netherite_chimes_4": "netherite_chimes_4",
-        "netherite_chimes_5": "netherite_chimes_5",
-        "netherite_chimes_6": "netherite_chimes_6",
-        "netherite_chimes_7": "netherite_chimes_7",
-        "netherite_chimes_8": "netherite_chimes_8"
+        "netherite_chimes_4": "netherite_chimes_4"
 
             },
             "scripts": {
@@ -59,7 +54,7 @@
                     "v.rotation = q.body_y_rotation;",
                     "v.is_raining = q.is_in_water_or_rain;",
                     "v.interacting = q.is_sitting;",
-                    "v.leash = q.is_leashed;"
+                    "v.leash = q.variant == 1 || q.is_leashed;"
                 ],
                 "animate": [
                     "cardinal_direction", 

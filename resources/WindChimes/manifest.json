@@ -1,18 +1,18 @@
 {
   "format_version": 2,
   "header": {
-    "description": "Wind Chimes client resources adapted for Axolotl-PM. Original Bedrock assets by RenKoMC; PHP block registration by NhanAZ.",
+    "description": "Wind Chimes client resources adapted for Axolotl-PM. RenKoMC created the original assets. NhanAZ wrote the PHP bridge.",
     "name": "Wind Chimes for Axolotl-PM",
-    "uuid": "8767470c-57d8-442e-ab82-de9ca5d7f4e8",
-    "version": [1, 0, 2],
+    "uuid": "a261b9bc-3f62-4b1d-a6ac-2797ffa87259",
+    "version": [1, 0, 0],
     "min_engine_version": [1, 20, 0]
   },
   "modules": [
     {
       "description": "resources",
       "type": "resources",
-      "uuid": "16b9a4fc-88d4-4c37-a5c1-05e8b71d4cc4",
-      "version": [1, 0, 2]
+      "uuid": "5aa2e873-8267-4671-a009-d7c165a960bc",
+      "version": [1, 0, 0]
     }
   ],
   "metadata": {

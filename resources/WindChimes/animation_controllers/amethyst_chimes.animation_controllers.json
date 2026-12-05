@@ -11,7 +11,7 @@
         "amethyst_chimes_spin",
         "amethyst_chimes_sparks",
         "amethyst_chimes_move",
-        "amethyst_chimes_move_sounds"
+        { "amethyst_chimes_move_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },
@@ -26,7 +26,7 @@
         "amethyst_chimes_spin",
         "amethyst_chimes_sparks",
         "amethyst_chimes_move_rain",
-        "amethyst_chimes_move_rain_sounds"
+        { "amethyst_chimes_move_rain_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },

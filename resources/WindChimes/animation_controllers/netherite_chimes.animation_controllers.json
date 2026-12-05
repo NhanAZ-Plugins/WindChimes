@@ -10,7 +10,7 @@
       "animations": [
         "netherite_chimes_spin",
         "netherite_chimes_move",
-        "netherite_chimes_move_sounds"
+        { "netherite_chimes_move_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },
@@ -24,7 +24,7 @@
       "animations": [
         "netherite_chimes_spin",
         "netherite_chimes_move_rain",
-        "netherite_chimes_move_rain_sounds"
+        { "netherite_chimes_move_rain_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },
@@ -61,7 +61,7 @@
 
     "interaction": {
       "blend_transition": 0.1,
-      "animations": ["netherite_interact_0"],
+      "animations": ["wind_chimes_interact"],
       "transitions": [
         { "default": "v.interacting == 0" }
       ]

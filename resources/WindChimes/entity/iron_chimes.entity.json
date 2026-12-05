@@ -31,10 +31,10 @@
                 "iron_chimes_unleash": "animation.iron_chimes_unleash", // unused
 
                 // Doesn't need animation controllers, DecoBlocksAPI does all the work
-                "interact_0": "animation.interact_0",
-                "interact_1": "animation.interact_1",
-                "interact_2": "animation.interact_2",
-                "interact_3": "animation.interact_3",
+                "iron_interact_0": "animation.iron_interact_0",
+                "iron_interact_1": "animation.iron_interact_1",
+                "iron_interact_2": "animation.iron_interact_2",
+                "iron_interact_3": "animation.iron_interact_3",
 
 
                 "iron_chimes_movement.controller": "controller.animation.iron_chimes_movement"
@@ -59,7 +59,7 @@
                     "v.rotation = q.body_y_rotation;",
                     "v.is_raining = q.is_in_water_or_rain;",
                     "v.interacting = q.is_sitting;",
-                    "v.leash = q.is_leashed;"
+                    "v.leash = q.variant == 1 || q.is_leashed;"
                 ],
                 "animate": [
                     "cardinal_direction", 

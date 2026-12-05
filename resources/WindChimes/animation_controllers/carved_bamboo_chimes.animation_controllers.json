@@ -9,7 +9,7 @@
       "blend_transition": 1.0,
       "animations": [
         "carved_bamboo_chimes_move",
-        "carved_bamboo_chimes_move_sounds"
+        { "carved_bamboo_chimes_move_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },
@@ -22,7 +22,7 @@
       "blend_transition": 1.0,
       "animations": [
         "carved_bamboo_chimes_move_rain",
-        "carved_bamboo_chimes_move_rain_sounds"
+        { "carved_bamboo_chimes_move_rain_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },

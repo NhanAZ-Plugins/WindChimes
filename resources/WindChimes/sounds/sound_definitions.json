@@ -6,34 +6,50 @@
 
 "iron_chimes_1": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/iron_chimes/iron_chimes_1"]
 },
 "iron_chimes_2": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/iron_chimes/iron_chimes_2"]
 },
 "iron_chimes_3": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/iron_chimes/iron_chimes_3"]
 },
 "iron_chimes_4": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/iron_chimes/iron_chimes_4"]
 },
 "iron_chimes_5": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/iron_chimes/iron_chimes_5"]
 },
 "iron_chimes_6": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/iron_chimes/iron_chimes_6"]
 },
 "iron_chimes_7": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/iron_chimes/iron_chimes_7"]
 },
 "iron_chimes_8": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/iron_chimes/iron_chimes_8"]
 },
 
@@ -42,76 +58,104 @@
 
 "copper_chimes_0": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/copper_chimes/copper_chimes_0"]
 },
 "copper_chimes_1": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/copper_chimes/copper_chimes_1"]
 },
 "copper_chimes_2": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/copper_chimes/copper_chimes_2"]
 },
 "copper_chimes_3": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/copper_chimes/copper_chimes_3"]
 },
 "copper_chimes_4": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/copper_chimes/copper_chimes_4"]
 },
 "copper_chimes_5": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/copper_chimes/copper_chimes_5"]
 },
 "copper_chimes_6": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/copper_chimes/copper_chimes_6"]
 },
 
 
 // Gold Chimes --------------------------------------------------------------------------------------------------------------
 
-"gold_chimes_0": {
-"category": "player",
-"sounds": ["sounds/gold_chimes/gold_chimes_0"]
-},
 "gold_chimes_1": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/gold_chimes/gold_chimes_1"]
 },
 "gold_chimes_2": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/gold_chimes/gold_chimes_2"]
 },
 "gold_chimes_3": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/gold_chimes/gold_chimes_3"]
 },
 "gold_chimes_4": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/gold_chimes/gold_chimes_4"]
 },
 "gold_chimes_5": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/gold_chimes/gold_chimes_5"]
 },
 // Amethyst Chimes --------------------------------------------------------------------------------------------------------------
 
 "amethyst_chimes_0": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/amethyst_chimes/amethyst_chimes_0"]
 },
 "amethyst_chimes_1": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/amethyst_chimes/amethyst_chimes_1"]
 },
 "amethyst_chimes_2": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/amethyst_chimes/amethyst_chimes_2"]
 },
 "amethyst_chimes_3": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/amethyst_chimes/amethyst_chimes_3"]
 },
 
@@ -119,14 +163,20 @@
 
 "piglin_chimes_0": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/piglin_chimes/piglin_chimes_0"]
 },
 "piglin_chimes_1": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/piglin_chimes/piglin_chimes_1"]
 },
 "piglin_chimes_2": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/piglin_chimes/piglin_chimes_2"]
 },
 
@@ -135,27 +185,33 @@
 
 "netherite_chimes_0": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/netherite_chimes/netherite_chimes_0"]
 },
 "netherite_chimes_1": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/netherite_chimes/netherite_chimes_1"]
 },
 "netherite_chimes_2": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/netherite_chimes/netherite_chimes_2"]
 },
 "netherite_chimes_3": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/netherite_chimes/netherite_chimes_3"]
 },
 "netherite_chimes_4": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/netherite_chimes/netherite_chimes_4"]
-},
-"netherite_chimes_5": {
-"category": "player",
-"sounds": ["sounds/netherite_chimes/netherite_chimes_5"]
 },
 
 
@@ -163,74 +219,110 @@
 
 "bamboo_chimes_0": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_0"]
 },
 "bamboo_chimes_1": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_1"]
 },
 "bamboo_chimes_2": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_2"]
 },
 "bamboo_chimes_3": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_3"]
 },
 "bamboo_chimes_4": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_4"]
 },
 "bamboo_chimes_5": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_5"]
 },
 "bamboo_chimes_6": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_6"]
 },
 "bamboo_chimes_7": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_7"]
 },
 "bamboo_chimes_8": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_8"]
 },
 "bamboo_chimes_9": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_9"]
 },
 "bamboo_chimes_10": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_10"]
 },
 "bamboo_chimes_11": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_11"]
 },
 "bamboo_chimes_12": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_12"]
 },
 "bamboo_chimes_13": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_13"]
 },
 "bamboo_chimes_14": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_14"]
 },
 "bamboo_chimes_15": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_15"]
 },
 "bamboo_chimes_16": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_16"]
 },
 "bamboo_chimes_17": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/bamboo_chimes/bamboo_chimes_17"]
 },
 
@@ -239,10 +331,14 @@
 
 "copper_chimes_large_0": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/copper_chimes_large/copper_chimes_large_0"]
 },
 "copper_chimes_large_1": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/copper_chimes_large/copper_chimes_large_1"]
 },
 
@@ -251,14 +347,20 @@
 
 "netherite_chimes_large_0": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/netherite_chimes_large/netherite_chimes_large_0"]
 },
 "netherite_chimes_large_1": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/netherite_chimes_large/netherite_chimes_large_1"]
 },
 "netherite_chimes_large_2": {
 "category": "player",
+"min_distance": 2,
+"max_distance": 7,
 "sounds": ["sounds/netherite_chimes_large/netherite_chimes_large_2"]
 		}
 	}

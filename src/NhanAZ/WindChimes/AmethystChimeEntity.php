@@ -10,4 +10,9 @@ final class AmethystChimeEntity extends WindChimeEntity
     {
         return "wind_chimes:amethyst_chimes";
     }
+
+    public function canTie(): bool
+    {
+        return false;
+    }
 }

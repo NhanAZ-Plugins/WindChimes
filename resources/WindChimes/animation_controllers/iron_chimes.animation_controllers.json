@@ -10,7 +10,7 @@
       "animations": [
         "iron_chimes_spin",
         "iron_chimes_move",
-        "iron_chimes_move_sounds"
+        { "iron_chimes_move_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },
@@ -24,7 +24,7 @@
       "animations": [
         "iron_chimes_spin",
         "iron_chimes_move_rain",
-        "iron_chimes_move_rain_sounds"
+        { "iron_chimes_move_rain_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },
@@ -61,7 +61,7 @@
 
     "interaction": {
       "blend_transition": 0.1,
-      "animations": ["interact_0"],
+      "animations": ["iron_interact_0"],
       "transitions": [
         { "default": "v.interacting == 0" }
       ]

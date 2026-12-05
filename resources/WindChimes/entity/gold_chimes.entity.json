@@ -45,7 +45,6 @@
  },
 			"sound_effects": {
     
-        "gold_chimes_0": "gold_chimes_0",
         "gold_chimes_1": "gold_chimes_1",
         "gold_chimes_2": "gold_chimes_2",
         "gold_chimes_3": "gold_chimes_3",
@@ -59,7 +58,7 @@
                     "v.rotation = q.body_y_rotation;",
                     "v.is_raining = q.is_in_water_or_rain;",
                     "v.interacting = q.is_sitting;",
-                    "v.leash = q.is_leashed;"
+                    "v.leash = q.variant == 1 || q.is_leashed;"
                 ],
                 "animate": [
                     "cardinal_direction", 

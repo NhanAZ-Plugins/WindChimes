@@ -16,7 +16,8 @@
                 "default_2_leash": "textures/entity/copper_chimes/copper_chimes_2_leash",
                 "default_3_leash": "textures/entity/copper_chimes/copper_chimes_3_leash",
                 
-                "leash": "textures/entity/copper_chimes/copper_chimes_0_leash"
+                "leash": "textures/entity/copper_chimes/copper_chimes_0_leash",
+                "binding": "textures/entity/iron_chimes/iron_chimes_leash"
             },
             "geometry": {
                 "default": "geometry.copper_chimes",
@@ -74,14 +75,17 @@
                     "v.age_3 = 0;",
 
 
-                    "v.leash = q.is_leashed;"
+                    "v.leash = q.variant == 1 || q.is_leashed;"
                 ],
                 "animate": [
                     "cardinal_direction", 
                     "copper_chimes_movement.controller"
                                 ]
             },
-            "render_controllers": ["controller.render.copper_chimes"]
+            "render_controllers": [
+                "controller.render.copper_chimes",
+                { "controller.render.wind_chimes_binding": "v.leash" }
+            ]
         }
     }
 }

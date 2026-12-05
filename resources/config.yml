@@ -1,0 +1,2 @@
+# Shears harvest a placed chime and drop its item.
+allow-shears-harvest: true

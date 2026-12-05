@@ -10,7 +10,7 @@
       "animations": [
 
         "bamboo_chimes_move",
-        "bamboo_chimes_move_sounds"
+        { "bamboo_chimes_move_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },
@@ -24,7 +24,7 @@
       "animations": [
 
         "bamboo_chimes_move_rain",
-        "bamboo_chimes_move_rain_sounds"
+        { "bamboo_chimes_move_rain_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },

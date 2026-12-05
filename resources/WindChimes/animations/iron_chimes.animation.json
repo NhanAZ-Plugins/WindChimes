@@ -957,11 +957,6 @@
 				"iron_2": {
 					"rotation": [0, 0, 0]
 				}
-			},
-			"sound_effects": {
-				"0.0417": {
-					"effect": "iron_chimes_5"
-				}
 			}
 		},
 		"animation.iron_chimes_leashed_rain": {
@@ -1143,14 +1138,9 @@
 				"iron_4": {
 					"rotation": [0, 0, 0]
 				}
-			},
-			"sound_effects": {
-				"0.0833": {
-					"effect": "iron_chimes_5"
-				}
 			}
 		},
-		"animation.netherite_interact_0": {
+		"animation.iron_interact_0": {
 			"animation_length": 3,
 			"bones": {
 				"3": {
@@ -1304,7 +1294,7 @@
 				}
 			}
 		},
-		"animation.netherite_interact_1": {
+		"animation.iron_interact_1": {
 			"animation_length": 3,
 			"bones": {
 				"base": {
@@ -1375,7 +1365,7 @@
 				}
 			}
 		},
-		"animation.netherite_interact_2": {
+		"animation.iron_interact_2": {
 			"animation_length": 3,
 			"bones": {
 				"base": {
@@ -1485,7 +1475,7 @@
 				}
 			}
 		},
-		"animation.netherite_interact_3": {
+		"animation.iron_interact_3": {
 			"animation_length": 3,
 			"bones": {
 				"base": {

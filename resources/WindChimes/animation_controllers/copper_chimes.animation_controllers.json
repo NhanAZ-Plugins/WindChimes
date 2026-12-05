@@ -10,7 +10,7 @@
       "animations": [
         "copper_chimes_spin",
         "copper_chimes_move",
-        "copper_chimes_move_sounds"
+        { "copper_chimes_move_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },
@@ -24,7 +24,7 @@
       "animations": [
         "copper_chimes_spin",
         "copper_chimes_move_rain",
-        "copper_chimes_move_rain_sounds"
+        { "copper_chimes_move_rain_sounds": "v.leash == 0 && q.distance_from_camera < 7.0" }
       ],
       "transitions": [
         { "interaction": "v.interacting == 1" },

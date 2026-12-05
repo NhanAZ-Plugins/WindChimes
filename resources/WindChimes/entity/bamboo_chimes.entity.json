@@ -76,7 +76,7 @@
 
                     "v.stripped = 0;",
 
-                    "v.leash = q.is_leashed;",
+                    "v.leash = q.variant == 1 || q.is_leashed;",
                     "v.leash_stripped = 0;"
                 ],
                 "animate": [
