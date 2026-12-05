@@ -80,11 +80,11 @@ jobs:
         run: composer run check
 
       - name: Build WindChimes with DevTools
-        uses: AxolotlBucketLabs/DevTools@0c02dae232b3e610a1aa50cfc7c2b3f7ede392ab # pinned DevTools main
-        with:
-          project: .
-          type: plugin
-          output: build
-          virions: .devtools-virions
-          prepare-dependencies: false
-          phpstan: off
+        run: >-
+          php -d phar.readonly=0 .dependencies/DevTools/bin/devtools.php build
+          --project="$PWD"
+          --type=plugin
+          --virions="$PWD/.devtools-virions"
+          --out="$PWD/build"
+          --overwrite
+          --json
