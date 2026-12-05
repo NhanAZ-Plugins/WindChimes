@@ -16,7 +16,7 @@ final class WindChimes extends PluginBase
     {
         $customies = $this->getServer()->getPluginManager()->getPlugin("Customies");
         if (!$customies instanceof Customies) {
-            throw new PluginException("WindChimes requires the Customies plugin");
+            throw new PluginException("WindChimes requires the Customies plugin.");
         }
 
         if (!ResourcePackManager::compileAndRegister(

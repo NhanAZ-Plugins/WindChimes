@@ -8,7 +8,7 @@ and publishes the matching client resources through
 The original input is the Bedrock add-on by RenKoMC. Its models, textures,
 translations, and pack metadata are adapted into a standalone Axolotl-PM
 resource pack. The supplied `DecoBlocksAPI` Behavior Pack is not a PHP runtime
-dependency and is not executed by Axolotl-PM; block registration and lifecycle
+dependency and is not executed by Axolotl-PM. Block registration and lifecycle
 are implemented natively in this project instead. The unrelated Beachside
 Furniture pack remains in the supplied source directory and is not bundled.
 
@@ -18,14 +18,14 @@ Furniture pack remains in the supplied source directory and is not bundled.
 - PHP 8.4
 - Customies loaded before WindChimes
 - DevTools 4.1.3 for PHAR packaging
-- A server resource-pack stack enabled; `force_resources` is respected from the
-  server's current setting
+- A server resource-pack stack is enabled.
+- The server's `force_resources` setting is respected.
 
 The plugin registers fourteen single-state decorative blocks:
 
-- iron, gold, amethyst, and netherite chimes;
-- copper, exposed, weathered, and oxidized copper chimes;
-- waxed variants of all four copper stages;
+- iron, gold, amethyst, and netherite chimes.
+- copper, exposed, weathered, and oxidized copper chimes.
+- waxed variants of all four copper stages.
 - bamboo and carved bamboo chimes.
 
 The source assets include Bedrock animation and entity definitions for the

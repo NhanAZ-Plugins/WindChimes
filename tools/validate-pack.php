@@ -8,25 +8,25 @@ $errors = [];
 /** @return array<string, mixed> */
 $readObject = static function (string $path) use (&$errors): array {
     if (!is_file($path)) {
-        $errors[] = "Missing JSON file: $path";
+        $errors[] = "The JSON file $path is missing.";
         return [];
     }
 
     $contents = file_get_contents($path);
     if ($contents === false) {
-        $errors[] = "Unable to read JSON file: $path";
+        $errors[] = "The JSON file $path could not be read.";
         return [];
     }
 
     try {
         $decoded = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
     } catch (JsonException $exception) {
-        $errors[] = "Invalid JSON in $path: {$exception->getMessage()}";
+        $errors[] = "The JSON file $path is invalid. The parser reported {$exception->getMessage()}.";
         return [];
     }
 
     if (!is_array($decoded) || array_is_list($decoded)) {
-        $errors[] = "JSON root must be an object: $path";
+        $errors[] = "The JSON root in $path must be an object.";
         return [];
     }
 
@@ -43,17 +43,17 @@ $requiredFiles = [
 ];
 foreach ($requiredFiles as $relativePath) {
     if (!is_file($root . DIRECTORY_SEPARATOR . str_replace("/", DIRECTORY_SEPARATOR, $relativePath))) {
-        $errors[] = "Missing required pack file: $relativePath";
+        $errors[] = "The required pack file $relativePath is missing.";
     }
 }
 
 $manifest = $readObject($root . DIRECTORY_SEPARATOR . "manifest.json");
 $header = $manifest["header"] ?? null;
 if (!is_array($header) || !is_string($header["uuid"] ?? null) || preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i', $header["uuid"]) !== 1) {
-    $errors[] = "Pack manifest must contain a valid header UUID";
+    $errors[] = "The pack manifest must contain a valid header UUID.";
 }
 if (($manifest["dependencies"] ?? null) !== null) {
-    $errors[] = "Runtime pack must not depend on the Bedrock DecoBlocks Behavior Pack";
+    $errors[] = "The runtime pack must not depend on the Bedrock DecoBlocks Behavior Pack.";
 }
 
 $terrain = $readObject($root . DIRECTORY_SEPARATOR . "textures" . DIRECTORY_SEPARATOR . "terrain_texture.json");
@@ -77,12 +77,12 @@ $expectedTextures = [
 foreach (["terrain" => $terrain, "items" => $itemTexture] as $atlasName => $atlas) {
     $textureData = $atlas["texture_data"] ?? null;
     if (!is_array($textureData)) {
-        $errors[] = ucfirst($atlasName) . " texture atlas has no texture_data object";
+        $errors[] = ucfirst($atlasName) . " texture atlas has no texture_data object.";
         continue;
     }
     foreach ($expectedTextures as $textureKey) {
         if (!isset($textureData[$textureKey])) {
-            $errors[] = "Missing $atlasName texture alias: $textureKey";
+            $errors[] = "The $atlasName texture alias $textureKey is missing.";
         }
     }
 }
@@ -111,12 +111,12 @@ foreach ($geometryPaths as $geometryPath) {
     $geometryFile = $readObject($geometryPath);
     $geometries = $geometryFile["minecraft:geometry"] ?? null;
     if (!is_array($geometries)) {
-        $errors[] = "Geometry file has no minecraft:geometry list: $geometryPath";
+        $errors[] = "The geometry file $geometryPath has no minecraft:geometry list.";
         continue;
     }
     foreach ($geometries as $geometry) {
         if (!is_array($geometry) || !is_array($geometry["description"] ?? null) || !is_string($geometry["description"]["identifier"] ?? null)) {
-            $errors[] = "Geometry file has an invalid description: $geometryPath";
+            $errors[] = "The geometry file $geometryPath has an invalid description.";
             continue;
         }
         $geometryIds[] = $geometry["description"]["identifier"];
@@ -124,7 +124,7 @@ foreach ($geometryPaths as $geometryPath) {
 }
 foreach ($expectedGeometries as $geometryId) {
     if (!in_array($geometryId, $geometryIds, true)) {
-        $errors[] = "Missing custom block geometry: $geometryId";
+        $errors[] = "The custom block geometry $geometryId is missing.";
     }
 }
 
