@@ -16,7 +16,7 @@ concurrency:
 env:
   AXOLOTL_REF: 938ab537cad430ebfcaff0371297e39bc784b81c
   CUSTOMIES_REF: ea3253e3bc47d662b92d0ce580636778a3a318c9
-  DEVTOOLS_REF: 0c02dae232b3e610a1aa50cfc7c2b3f7ede392ab
+  DEVTOOLS_REF: latest
 
 jobs:
   quality:
